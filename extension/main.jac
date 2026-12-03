@@ -1,0 +1,29 @@
+import from "vscode" { workspace }
+
+glob HIGHLIGHT_ONLY_KEY: str = CONFIG_SECTION + ".syntaxHighlightingOnly";
+
+obj JacExtension {
+    has context: any,
+        env_manager: any = None,
+        lsp: any = None,
+        visual_debugger: any = None,
+        ready: any = None;
+
+    def postinit;
+
+    def activate -> any;
+
+    def highlight_only -> bool;
+
+    async def start_language_features -> bool;
+
+    async def on_env_change(changed: bool);
+
+    async def on_config_change(e: any);
+}
+
+glob extension: any = None;
+
+def activate(context: any) -> any;
+
+async def deactivate;

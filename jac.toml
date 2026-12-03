@@ -1,0 +1,218 @@
+[project]
+name = "jaclang-extension"
+version = "2026.12.2"
+description = "Jac is a programming language for the era of AI and Cloud that super-sets Python. This extension provides syntax highlighting , completion, formatting, and linting for Jac."
+license = "MIT"
+# jac (not neojac) samples kept for the grammar
+exclude = ["examples/*"]
+
+# Editor behaviour per language (comments, brackets, auto-closing); the build writes each one
+# to language-configuration[.<id>].json, the files the manifest's `configuration` entries point at.
+[language-configuration.jac]
+comments = { lineComment = "#", blockComment = ["#*", "*#"], inlineComment = "#" }
+brackets = [["{", "}"], ["[", "]"], ["(", ")"]]
+autoClosingPairs = [["{", "}"], ["[", "]"], ["(", ")"], ['"', '"'], ["'", "'"], ["#*", "*#"]]
+surroundingPairs = [["{", "}"], ["[", "]"], ["(", ")"], ['"', '"'], ["'", "'"], ["#*", "*#"]]
+
+[language-configuration.jactoml]
+comments = { lineComment = "#" }
+brackets = [["[", "]"], ["{", "}"]]
+autoClosingPairs = [
+    { open = "[", close = "]" },
+    { open = "{", close = "}" },
+    { open = '"', close = '"', notIn = ["string"] },
+    { open = "'", close = "'", notIn = ["string"] }
+]
+surroundingPairs = [["[", "]"], ["{", "}"], ['"', '"'], ["'", "'"]]
+
+# The VS Code manifest: scripts/build.jac turns this into build/extension/package.json,
+# adding name, version, description and license from [project].
+[vscode]
+displayName = "Jac"
+publisher = "jaseci-labs"
+icon = "./assets/icon.png"
+homepage = "https://www.jac-lang.org/"
+categories = ["Programming Languages", "Debuggers", "Linters", "Formatters", "Snippets", "Data Science", "Machine Learning"]
+main = "./out/extension.js"
+activationEvents = ["onDebugResolve:jacdebug"]
+
+[vscode.repository]
+type = "git"
+url = "https://github.com/jaseci-labs/jac-vscode"
+
+[vscode.galleryBanner]
+color = "#1e415e"
+theme = "dark"
+
+[vscode.engines]
+vscode = "^1.96.0"
+
+[vscode.contributes.configuration]
+type = "object"
+title = "Jaclang Extension"
+
+[vscode.contributes.configuration.properties."jaclang-extension.showServeCommand"]
+type = "boolean"
+default = false
+description = "Show the 'Jac: Serve' Button in the editor title bar"
+
+[vscode.contributes.configuration.properties."jaclang-extension.developerMode"]
+type = "boolean"
+default = false
+description = "Enable developer mode to use experimental language server features"
+
+[vscode.contributes.configuration.properties."jaclang-extension.syntaxHighlightingOnly"]
+type = "boolean"
+default = false
+description = "Enable syntax highlighting only. Disables the Jac language server and environment selection (no type checking, diagnostics, go-to-definition, hover, or completion)."
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.visualizeGraph"
+title = "Jac: Visualize Graph"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.selectEnv"
+title = "Jac: Select Environment"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.toggleDeveloperMode"
+title = "Jac: Toggle Developer Mode"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.restartLanguageServer"
+title = "Jac: Restart Language Server"
+icon = "$(refresh)"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.runCurrentFile"
+title = "Jac: Run"
+icon = "$(play)"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.debugCurrentFile"
+title = "Jac: Debug"
+icon = "$(debug-alt)"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.serveCurrentFile"
+title = "Jac: Serve"
+icon = "$(cloud)"
+
+[[vscode.contributes.commands]]
+command = "jaclang-extension.inspectTokenScopes"
+title = "Jac: Inspect Token Scopes"
+
+[[vscode.contributes.commands]]
+command = "jac.lintfixFormat"
+title = "Lintfix Format"
+
+[vscode.contributes.menus]
+"editor/title/run" = [
+    { command = "jaclang-extension.runCurrentFile", group = "navigation@0", when = "resourceLangId == jac && !config.jaclang-extension.syntaxHighlightingOnly" },
+    { command = "jaclang-extension.debugCurrentFile", group = "navigation@1", when = "resourceLangId == jac && !config.jaclang-extension.syntaxHighlightingOnly" }
+]
+"editor/title" = [
+    { command = "jaclang-extension.restartLanguageServer", group = "navigation@98", when = "resourceLangId == jac && config.jaclang-extension.developerMode && !config.jaclang-extension.syntaxHighlightingOnly" },
+    { command = "jaclang-extension.serveCurrentFile", group = "navigation@99", when = "resourceLangId == jac && config.jaclang-extension.showServeCommand && !config.jaclang-extension.syntaxHighlightingOnly" }
+]
+"editor/context" = [
+    { command = "jac.lintfixFormat", when = "resourceLangId == jac && !config.jaclang-extension.syntaxHighlightingOnly", group = "1_modification" }
+]
+"commandPalette" = [
+    { command = "jaclang-extension.inspectTokenScopes", when = "config.jaclang-extension.developerMode" }
+]
+
+[[vscode.contributes.languages]]
+id = "jac"
+aliases = ["The Jac Programming Language", "jac"]
+extensions = [".jac"]
+configuration = "./language-configuration.json"
+icon = { light = "./assets/file-icon.svg", dark = "./assets/file-icon.svg" }
+
+[[vscode.contributes.languages]]
+id = "jactoml"
+aliases = ["Jac TOML", "jactoml"]
+filenames = ["jac.toml"]
+configuration = "./language-configuration.jactoml.json"
+
+[[vscode.contributes.grammars]]
+language = "jac"
+scopeName = "source.jac"
+path = "./syntaxes/jac.tmLanguage.json"
+
+[[vscode.contributes.grammars]]
+language = "jactoml"
+scopeName = "source.jactoml"
+path = "./syntaxes/jactoml.tmLanguage.json"
+
+[[vscode.contributes.debuggers]]
+type = "jacdebug"
+label = "Jac Debug"
+languages = ["jac"]
+
+[vscode.contributes.debuggers.configurationAttributes.launch]
+required = []
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.program]
+type = "string"
+description = "Jac file to debug. Defaults to the active editor's file."
+default = "${file}"
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.args]
+type = "array"
+items = { type = "string" }
+description = "Extra arguments passed after `jac run <program>`."
+default = []
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.cwd]
+type = "string"
+description = "Working directory for the program."
+default = "${workspaceFolder}"
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.env]
+type = "object"
+additionalProperties = { type = "string" }
+description = "Extra environment variables."
+default = {}
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.console]
+enum = ["internalConsole", "integratedTerminal", "externalTerminal"]
+description = "Where to launch the debug target."
+default = "integratedTerminal"
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.justMyCode]
+type = "boolean"
+description = "Only step through your own code."
+default = true
+
+[vscode.contributes.debuggers.configurationAttributes.launch.properties.stopOnEntry]
+type = "boolean"
+description = "Pause on the first line."
+default = false
+
+[[vscode.contributes.debuggers.initialConfigurations]]
+type = "jacdebug"
+request = "launch"
+name = "Jac: Debug Current File"
+program = "${file}"
+console = "integratedTerminal"
+justMyCode = true
+
+[[vscode.contributes.debuggers.configurationSnippets]]
+label = "Jac: Debug Current File"
+description = "Debug the active Jac file"
+body = { type = "jacdebug", request = "launch", name = "Jac: Debug Current File", program = "${file}", console = "integratedTerminal", justMyCode = true }
+
+[npm."."]
+private = true
+
+[npm.".".dependencies]
+"@types/vscode" = "^1.96.0"
+"@vscode/test-electron" = "^2.5.2"
+"@vscode/vsce" = "^3.9.2"
+esbuild = "^0.27.7"
+vis-network = "^9.1.13"
+vscode-languageclient = "^9.0.1"
+vscode-oniguruma = "^2.0.1"
+vscode-textmate = "^9.4.0"
+

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "New version (e.g., 2026.3.17)"
+        description: "New version (e.g., 2026.12.3)"
         type: string
         required: true
 
@@ -19,46 +19,30 @@ jobs:
       pull-requests: write
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          fetch-depth: 0
-          persist-credentials: true
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 20
+      - name: Bump the version in jac.toml
+        id: bump
+        env:
+          NEW: ${{ inputs.version }}
+        run: |
+          echo "$NEW" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version must look like 2026.12.3"; exit 1; }
+          old=$(grep -m1 '^version = ' jac.toml | cut -d'"' -f2)
+          [ "$old" != "$NEW" ] || { echo "::error::already $NEW"; exit 1; }
+          sed -i "s/^version = \".*\"/version = \"$NEW\"/" jac.toml
+          echo "title=Bump version from $old to $NEW" >> "$GITHUB_OUTPUT"
+          echo "branch=release/v$NEW" >> "$GITHUB_OUTPUT"
 
-      - name: Bump version
-        id: release
-        run: node scripts/bump-version.js ${{ inputs.version }}
-
-      - name: Configure git
+      - name: Commit and open the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.bump.outputs.title }}
+          BRANCH: ${{ steps.bump.outputs.branch }}
+          BASE: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Create branch and commit
-        env:
-          BRANCH_NAME: ${{ steps.release.outputs.branch_name }}
-          PR_TITLE: ${{ steps.release.outputs.pr_title }}
-        run: |
-          git checkout -b "$BRANCH_NAME"
-          git add package.json
-          git commit -m "$PR_TITLE"
-          git push origin "$BRANCH_NAME"
-
-      - name: Create PR
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_TITLE: ${{ steps.release.outputs.pr_title }}
-          PR_BODY: ${{ steps.release.outputs.pr_body }}
-          BRANCH_NAME: ${{ steps.release.outputs.branch_name }}
-        run: |
-          PR_URL=$(gh pr create \
-            --title "$PR_TITLE" \
-            --body "$PR_BODY" \
-            --base main \
-            --head "$BRANCH_NAME")
-          echo "::notice::Release PR created: $PR_URL"
+          git checkout -b "$BRANCH"
+          git commit -am "$TITLE"
+          git push origin "$BRANCH"
+          gh pr create --title "$TITLE" --body "Merge, then run Release VSCE Extension on $BASE." --base "$BASE" --head "$BRANCH"
