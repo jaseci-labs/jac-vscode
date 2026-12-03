@@ -1,10 +1,8 @@
-node_modules/
 out/
-vendor/
-.env
-.vscode/
-.jaccache/
-.jac/cache
+build/
+.jac/
 .vscode-test/
+*.vsix
 .DS_Store
-package-lock.json
+__pycache__/
+jac.lock
