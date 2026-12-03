@@ -6,3 +6,7 @@ build/
 .DS_Store
 __pycache__/
 jac.lock
+/package.json
+/package-lock.json
+/node_modules/
+dist/

@@ -1,6 +1,6 @@
 # Bugs found while rebuilding the extension
 
-Two lists. The first is bugs in the TypeScript version of this extension (`2026.11.26`, `be5f44a`) that this rewrite fixes. The second is bugs in the Jac compiler and runtime (jac 0.40.3) that we hit while writing an extension in Jac, with the workaround used.
+Three lists. The first is bugs in the TypeScript version of this extension (`2026.11.26`, `be5f44a`) that this rewrite fixes. The second is bugs in the Jac compiler and runtime (jac 0.40.3) that we hit while writing an extension in Jac. The third is neojac issues this branch works around.
 
 ## 1. TypeScript version
 
@@ -54,10 +54,10 @@ Each one was reproduced on jac 0.40.3 and its cause found in jaseci `main` (f440
 
 | Bug | Effect | Cause | Workaround |
 |---|---|---|---|
-| `obj.get(...)`, `.update`, `.clear`, `.pop`, `.keys` ... on a plain JS object runs the Python dict method, not the object's own function | VS Code's `getConfiguration()` and output channels are plain objects, so `config.get()` always returned the default and `update`/`clear` did nothing | `jac_runtime_js.jac:464`: `poly.call` checks `_isdict` and the dict table before the object's own method | `extension/host.jac`: `call_host(target, name, args)` reads the method by subscript and calls it with `Reflect.apply` |
+| `obj.get(...)`, `.update`, `.clear`, `.pop`, `.keys` ... on a plain JS object runs the Python dict method, not the object's own function | VS Code's `getConfiguration()` and output channels are plain objects, so `config.get()` always returned the default and `update`/`clear` did nothing | `jac_runtime_js.jac:464`: `poly.call` checks `_isdict` and the dict table before the object's own method | Was `call_host` (`Reflect.apply`). Fixed in neojac, so this branch calls the methods directly |
 | A Jac name that is a JavaScript reserved word (`debugger`, `var`, `this`, `const` ...) is emitted unchanged | `import from "vscode" { debug as debugger }` compiles, then esbuild fails with "Expected identifier" | Nothing checks names against JS reserved words (`impl/es_unparse.impl.jac:492`, `gen_identifier` returns the name as-is) | Rename the alias |
 | `import "x" as y;` drops `as y` | Emits `import "x";`, so `y` is undefined at runtime. No compile error | `esast_gen_pass.impl/imports.impl.jac:211` only reads `ModuleItem`, so `ModulePath.alias` is never used | `import from "x" { * as y }` |
-| The runtime prelude defines `builtin.format` twice | esbuild warns on every build | `jac_runtime_js.jac:1434` is a dead stub, `:1552` the real one | `--log-override:duplicate-object-key=silent` |
+| The runtime prelude defines `builtin.format` twice | esbuild warns on every build | `jac_runtime_js.jac:1434` is a dead stub, `:1552` the real one | Was `--log-override:duplicate-object-key=silent`. The neojac build does not use this prelude |
 
 Not bugs, but easy to trip on:
 
@@ -67,3 +67,20 @@ Not bugs, but easy to trip on:
 - The single binary ignores `PYTHONPATH` on purpose (jaseci #7047). Tools that inject modules, like debugpy, need the embedded interpreter.
 - `jac format` is now `jac fmt`.
 - An edge needs typed endpoints: `edge Road: City --> City {}`.
+
+## 3. neojac (0.5.8, `node` space)
+
+This branch runs on neojac. These are the neojac issues that still need code here. Repros are in the neojac issue list (numbers below).
+
+| Issue | Effect | Workaround |
+|---|---|---|
+| A `dict` set on a JS property, or passed to a JS API, arrives as a `Map` (#2) | VS Code reads nothing from it: QuickPick items, disposables, the debug provider object | `extension/host.jac`: `to_js(d)` copies it into a plain object with `Object.assign`. A resolved debug config with nested dicts (`env`) goes through `JSON.parse(JSON.stringify(...))` in `extension/impl/debugger.impl.jac` |
+| A coroutine handed to JS does not start and is not a real `Promise` (#4) | `async` work started from an event handler never runs, and `.then` is missing | `extension/host.jac`: `start_task(c)` wraps it with `Promise.resolve` |
+| A plain JS object is not accepted as a `dict` (#1) | VS Code values fail where a `dict` is expected | Typed as `any` |
+| `C.new(args)` raises AttributeError (#3) | Can't construct JS classes the documented way | The free function `new(C, args)` |
+| `in` and `**` on a JS object fail (#7) | Can't check or copy keys of a parsed JSON object | Copy it first: `{k: v for (k, v) in js_global("Object").entries(o)}` |
+| A type-only import (`IGrammar` from vscode-textmate) is emitted as a runtime import and crashes (#5) | `SyntaxError` at load | Not imported; typed as `any` |
+| `setTimeout` is an unknown name (#8) | Compile error with no hint | `js_global("setTimeout")` |
+| f-strings emit a redundant `?? "None"` (#6) | esbuild warns on every f-string | The build silences that esbuild warning (`--log-override:suspicious-nullish-coalescing=silent`) |
+
+Fixed in neojac, so no workaround here: `obj.get()` and other method calls on JS objects (section 2, first row), and `*args` spreading into JS functions.

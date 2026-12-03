@@ -2,11 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main, jac-native]
+    branches: [neojac]
   pull_request:
 
 env:
   JAC_VERSION: 0.40.3
+  NEOJAC_VERSION: 0.5.8
 
 jobs:
   test:
@@ -31,9 +32,25 @@ jobs:
           mv "$name" jac
           echo "$RUNNER_TEMP/jac" >> "$GITHUB_PATH"
 
+      # neojac builds the extension; jac is still needed by the tests that run the jac language server and debugger
+      - name: Install neojac
+        run: |
+          mkdir -p "$RUNNER_TEMP/neojac"
+          cd "$RUNNER_TEMP/neojac"
+          name="neojac-${NEOJAC_VERSION}-linux-x86_64"
+          base="https://github.com/jaseci-labs/neojac/releases/download/v${NEOJAC_VERSION}"
+          curl -fsSL -o "$name.gz" "$base/$name.gz"
+          curl -fsSL -o "$name.gz.sha256" "$base/$name.gz.sha256"
+          sha256sum -c "$name.gz.sha256"
+          gunzip "$name.gz"
+          chmod +x "$name"
+          mv "$name" neojac
+          echo "$RUNNER_TEMP/neojac" >> "$GITHUB_PATH"
+
       - run: jac --version
-      - run: jac install
-      - run: jac run scripts/build.jac --tests
+      - run: neojac --version
+      - run: neojac install
+      - run: neojac run build -- --tests
       - run: node out/tests/unit/run_unit.js
 
       - name: Integration tests
@@ -42,9 +59,9 @@ jobs:
           JAC_TEST_INSTALL_DEBUGPY: "1"
 
       - name: Package
-        run: jac run scripts/build.jac --package
+        run: neojac run build -- --package
 
       - uses: actions/upload-artifact@v7
         with:
-          name: jac-vsix
+          name: jac-vsix-neojac
           path: build/jac.vsix

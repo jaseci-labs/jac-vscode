@@ -3,24 +3,8 @@ name = "jaclang-extension"
 version = "2026.12.2"
 description = "Jac is a programming language for the era of AI and Cloud that super-sets Python. This extension provides syntax highlighting , completion, formatting, and linting for Jac."
 license = "MIT"
-
-# Everything here runs in the VS Code extension host (Node.js), so compile it all to JavaScript.
-[placement.pins]
-"extension.*" = "client"
-"tests.*" = "client"
-
-# Installed by `jac install`. The `vscode` module itself comes from VS Code, so it is never a dependency.
-[dependencies.npm]
-vscode-languageclient = "9.0.1"
-vscode-oniguruma = "2.0.1"
-vscode-textmate = "9.4.0"
-
-[dependencies.npm.dev]
-"@types/vscode" = "1.146.0"
-"@vscode/test-electron" = "2.5.2"
-"@vscode/vsce" = "3.9.2"
-esbuild = "0.27.7"
-vis-network = "9.1.13"
+# jac (not neojac) samples kept for the grammar
+exclude = ["examples/*"]
 
 # Editor behaviour per language (comments, brackets, auto-closing); the build writes each one
 # to language-configuration[.<id>].json, the files the manifest's `configuration` entries point at.
@@ -218,3 +202,17 @@ justMyCode = true
 label = "Jac: Debug Current File"
 description = "Debug the active Jac file"
 body = { type = "jacdebug", request = "launch", name = "Jac: Debug Current File", program = "${file}", console = "integratedTerminal", justMyCode = true }
+
+[npm."."]
+private = true
+
+[npm.".".dependencies]
+"@types/vscode" = "^1.96.0"
+"@vscode/test-electron" = "^2.5.2"
+"@vscode/vsce" = "^3.9.2"
+esbuild = "^0.27.7"
+vis-network = "^9.1.13"
+vscode-languageclient = "^9.0.1"
+vscode-oniguruma = "^2.0.1"
+vscode-textmate = "^9.4.0"
+

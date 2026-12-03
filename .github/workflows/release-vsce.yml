@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  JAC_VERSION: 0.40.3
+  NEOJAC_VERSION: 0.5.8
 
 jobs:
   release-vsce:
@@ -19,24 +19,25 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install jac
+      - name: Install neojac
         run: |
-          mkdir -p "$RUNNER_TEMP/jac"
-          cd "$RUNNER_TEMP/jac"
-          name="jac-${JAC_VERSION}-linux-x86_64"
-          base="https://github.com/jaseci-labs/jaseci/releases/download/v${JAC_VERSION}"
-          curl -fsSL -o "$name" "$base/$name"
-          curl -fsSL -o "$name.sha256" "$base/$name.sha256"
-          sha256sum -c "$name.sha256"
+          mkdir -p "$RUNNER_TEMP/neojac"
+          cd "$RUNNER_TEMP/neojac"
+          name="neojac-${NEOJAC_VERSION}-linux-x86_64"
+          base="https://github.com/jaseci-labs/neojac/releases/download/v${NEOJAC_VERSION}"
+          curl -fsSL -o "$name.gz" "$base/$name.gz"
+          curl -fsSL -o "$name.gz.sha256" "$base/$name.gz.sha256"
+          sha256sum -c "$name.gz.sha256"
+          gunzip "$name.gz"
           chmod +x "$name"
-          mv "$name" jac
-          echo "$RUNNER_TEMP/jac" >> "$GITHUB_PATH"
+          mv "$name" neojac
+          echo "$RUNNER_TEMP/neojac" >> "$GITHUB_PATH"
 
-      - run: jac install
-      - run: jac run scripts/build.jac --package
+      - run: neojac install
+      - run: neojac run build -- --package
 
       - name: Publish to VS Code Marketplace
-        run: .jac/client/node_modules/.bin/vsce publish --packagePath build/jac.vsix -p "$VSCE_TOKEN"
+        run: node_modules/.bin/vsce publish --packagePath build/jac.vsix -p "$VSCE_TOKEN"
         env:
           VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
 
