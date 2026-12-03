@@ -3,61 +3,54 @@ name: Release VSCE Extension
 on:
   workflow_dispatch:
 
+env:
+  JAC_VERSION: 0.40.3
+
 jobs:
   release-vsce:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
-      pull-requests: write
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install vsce globally
-        run: npm install --global @vscode/vsce
-
-      - name: Install Dependencies & Package Extension
+      - name: Install jac
         run: |
-          npm install
-          vsce package
+          mkdir -p "$RUNNER_TEMP/jac"
+          cd "$RUNNER_TEMP/jac"
+          name="jac-${JAC_VERSION}-linux-x86_64"
+          base="https://github.com/jaseci-labs/jaseci/releases/download/v${JAC_VERSION}"
+          curl -fsSL -o "$name" "$base/$name"
+          curl -fsSL -o "$name.sha256" "$base/$name.sha256"
+          sha256sum -c "$name.sha256"
+          chmod +x "$name"
+          mv "$name" jac
+          echo "$RUNNER_TEMP/jac" >> "$GITHUB_PATH"
+
+      - run: jac install
+      - run: jac run scripts/build.jac --package
 
       - name: Publish to VS Code Marketplace
-        run: vsce publish -p $VSCE_TOKEN
+        run: .jac/client/node_modules/.bin/vsce publish --packagePath build/jac.vsix -p "$VSCE_TOKEN"
         env:
           VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
 
-      - name: Install ovsx CLI
-        run: npm install -g ovsx
-
       - name: Publish to OpenVSX
-        run: ovsx publish *.vsix --pat $OVSX_TOKEN
+        run: npx --yes ovsx publish build/jac.vsix --pat "$OVSX_TOKEN"
         env:
           OVSX_TOKEN: ${{ secrets.OVSX_TOKEN }}
 
-      - name: Get Extension Version
-        id: get_version
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          echo "version=v$VERSION" >> $GITHUB_OUTPUT
-
-      - name: Create GitHub Release with VSIX Asset
+      - name: Create GitHub release with the VSIX
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.get_version.outputs.version }}" \
-            --title "VS Code Extension Release ${{ steps.get_version.outputs.version }}" \
-            --notes "VS Code Extension Release ${{ steps.get_version.outputs.version }}
-
-          This release was created automatically after publishing to VS Code Marketplace.
-
-          ## Changes
-          - Extension published to marketplace
-          - VSIX file attached for manual installation" \
-            *.vsix
+          version="v$(grep -m1 '^version = ' jac.toml | cut -d'"' -f2)"
+          gh release create "$version" build/jac.vsix \
+            --target "$GITHUB_SHA" \
+            --title "VS Code Extension Release $version" \
+            --notes "Published to the VS Code Marketplace and OpenVSX. The VSIX is attached for manual installation."
