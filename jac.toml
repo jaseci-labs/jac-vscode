@@ -75,6 +75,11 @@ command = "jaclang-extension.visualizeGraph"
 title = "Jac: Visualize Graph"
 
 [[vscode.contributes.commands]]
+command = "jaclang-extension.showArchitecture"
+title = "Jac: Show Architecture"
+icon = "$(type-hierarchy)"
+
+[[vscode.contributes.commands]]
 command = "jaclang-extension.selectEnv"
 title = "Jac: Select Environment"
 
@@ -116,6 +121,7 @@ title = "Lintfix Format"
     { command = "jaclang-extension.debugCurrentFile", group = "navigation@1", when = "resourceLangId == jac && !config.jaclang-extension.syntaxHighlightingOnly" }
 ]
 "editor/title" = [
+    { command = "jaclang-extension.showArchitecture", group = "navigation@97", when = "resourceFilename == archwire.jac && !config.jaclang-extension.syntaxHighlightingOnly" },
     { command = "jaclang-extension.restartLanguageServer", group = "navigation@98", when = "resourceLangId == jac && config.jaclang-extension.developerMode && !config.jaclang-extension.syntaxHighlightingOnly" },
     { command = "jaclang-extension.serveCurrentFile", group = "navigation@99", when = "resourceLangId == jac && config.jaclang-extension.showServeCommand && !config.jaclang-extension.syntaxHighlightingOnly" }
 ]

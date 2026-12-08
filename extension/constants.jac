@@ -19,4 +19,5 @@ glob CMD_RUN_FILE = "jaclang-extension.runCurrentFile",
      CMD_GET_PYTHON_PATH = "extension.jaclang-extension.getPythonPath",
      CMD_VISUALIZE = "jaclang-extension.visualizeGraph",
      CMD_INSPECT_SCOPES = "jaclang-extension.inspectTokenScopes",
-     CMD_LINTFIX_FORMAT = "jac.lintfixFormat";
+     CMD_LINTFIX_FORMAT = "jac.lintfixFormat",
+     CMD_SHOW_ARCHITECTURE = "jaclang-extension.showArchitecture";

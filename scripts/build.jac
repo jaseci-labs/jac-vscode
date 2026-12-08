@@ -50,8 +50,16 @@ with entry {
     }
     emit("ext");
     emit("web");
+    emit("archweb");
     bundle("ext", "extension/main", os.path.join(STAGE, "out", "extension.js"), minify);
     bundle("web", "extension/webview/main", os.path.join(STAGE, "out", "webview.js"), minify, True);
+    bundle(
+        "archweb",
+        "extension/webview/arch_main",
+        os.path.join(STAGE, "out", "architecture.js"),
+        minify,
+        True,
+    );
     if with_tests {
         out = os.path.join(ROOT, "out", "tests");
         for space in ["unit", "integration", "suite", "stub"] {

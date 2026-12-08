@@ -71,6 +71,10 @@ To set arguments or a working folder, add this to `.vscode/launch.json`:
 
 `cwd`, `env`, `console`, `justMyCode` and `stopOnEntry` work too.
 
+### See a neojac project's architecture
+
+In a neojac project, run **Jac: Show Architecture**. It draws the layers and modules of `archwire.jac` as a diagram and marks the modules that changed on your branch. Click a module to see its changes, and hover over one to see what it is for and what it takes and gives.
+
 ### Lintfix
 
 Right-click in a `.jac` file and choose **Lintfix Format** to fix lint issues and format the file in one step.

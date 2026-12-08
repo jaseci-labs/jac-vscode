@@ -12,4 +12,4 @@ obj ProcResult {
         error: str = "";
 }
 
-def run_file(program: str, args: list[str], timeout_ms: int = 10000) -> any;
+def run_file(program: str, args: list[str], timeout_ms: int = 10000, cwd: str = "") -> any;

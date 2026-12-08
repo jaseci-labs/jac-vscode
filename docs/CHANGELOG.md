@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Architecture view for neojac projects (`Jac: Show Architecture`): the layers and modules of `archwire.jac` as a diagram, with the modules that changed marked, a module's changes one click away in the diff editor, and an outline on a module that was just saved.
+
 ## 2026.12.16
 
 A clearer Marketplace page: how to install jac or neojac, and what each feature does. The extension itself is unchanged.

@@ -12,6 +12,7 @@ impl main {
         platform_tests,
         textmate_tests,
         grammar_tests,
+        architecture_tests,
     ] {
         register(suite);
     }

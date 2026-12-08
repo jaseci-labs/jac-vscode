@@ -1,4 +1,4 @@
-impl run_file(program: str, args: list[str], timeout_ms: int = 10000) -> any {
+impl run_file(program: str, args: list[str], timeout_ms: int = 10000, cwd: str = "") -> any {
     return new(
         Promise,
         lambda (resolve: any) {
@@ -11,6 +11,9 @@ impl run_file(program: str, args: list[str], timeout_ms: int = 10000) -> any {
                         js_global("Object")(), env, {"NO_COLOR": "1"}
                     ),
                 };
+                if cwd {
+                    opts["cwd"] = cwd;
+                }
                 execFile(
                     program,
                     args,
