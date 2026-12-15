@@ -158,7 +158,7 @@ flowchart LR
 
 <br/>
 
-85 tests: 72 unit tests in plain Node, and 13 integration tests that drive a real VS Code window. They start the language server, stop at a breakpoint and check that the graph panel draws. Most of them need `jac` on PATH; the neojac test runs when `neojac` is on PATH too, and is skipped otherwise.
+369 tests: 356 unit tests in plain Node, and 13 integration tests that drive a real VS Code window. The unit tests include 284 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token; add a case there when you change a grammar. They start the language server, stop at a breakpoint and check that the graph panel draws. Most of them need `jac` on PATH; the neojac test runs when `neojac` is on PATH too, and is skipped otherwise.
 
 ```sh
 neojac run build -- --tests                   # also builds the suites into out/tests

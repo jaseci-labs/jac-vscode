@@ -11,6 +11,7 @@ impl main {
         env_version_tests,
         platform_tests,
         textmate_tests,
+        grammar_tests,
     ] {
         register(suite);
     }

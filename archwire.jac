@@ -113,6 +113,7 @@ graph import tests {
     harness ++> unit.run_unit { Suite }
     harness ++> unit.runner_spec { Suite, expect_eq }
     harness ++> unit.textmate_spec { Suite, expect, expect_eq }
+    harness ++> unit.grammar_spec { Suite, expect }
     harness ++> unit.versions_spec { Suite, expect, expect_eq }
     harness ++> unit.visual_debugger_spec { Suite, expect, expect_eq, sleep, jsobj }
 }
@@ -169,6 +170,7 @@ graph import {
         build_project_command,
     }
     extension.textmate ++> tests.unit.textmate_spec { load_grammar, tokenize_with }
+    extension.textmate ++> tests.unit.grammar_spec { load_grammar, tokenize_with }
     extension.versions ++> tests.unit.versions_spec {
         parse_version_output,
         compare_versions,
@@ -202,5 +204,6 @@ graph import tests.unit {
     env_version_spec ++> run_unit { register as env_version_tests }
     platform_spec ++> run_unit { register as platform_tests }
     textmate_spec ++> run_unit { register as textmate_tests }
+    grammar_spec ++> run_unit { register as grammar_tests }
     fs_helpers ++> run_unit { temp_dir }
 }
