@@ -7,7 +7,7 @@ First release of the extension written in Jac. Same commands, settings and contr
 - Debugging works with the single `jac` binary and on Windows; `"type": "jacdebug"` in `launch.json` works.
 - The Python extension is no longer required to activate; the Python Debugger is offered when you first debug.
 - The graph visualizer follows the selected call-stack frame and loads vis-network locally under a strict CSP. Its page script is Jac too, so the whole repo is Jac.
-- One config file: `jac.toml` holds the npm dependencies (installed with `jac install`) and the VS Code manifest; `package.json` is generated at build time, along with the two language configurations, so the repo has no `package.json`, lock file, `.vscodeignore`, `package.nls.json` or `language-configuration*.json`.
+- One config file: `jac.toml` holds the npm dependencies (installed with `neojac install`) and the VS Code manifest; `package.json` is generated at build time, along with the two language configurations, so the repo has no `package.json`, lock file, `.vscodeignore`, `package.nls.json` or `language-configuration*.json`.
 - Version detection understands `jac 0.40` output and pre-releases.
 - The QuickPick opens instantly, and its title, active item and the status bar always show the same version.
 - `zig-out/bin/jac` source builds are found, show the live `jac.toml` version, and are labelled Dev.
