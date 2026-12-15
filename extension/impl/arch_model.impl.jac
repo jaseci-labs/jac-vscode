@@ -15,7 +15,15 @@ impl lines_of(mark: any) -> list[int] {
 }
 
 impl untouched_part(id: str, name: str) -> dict[str, any] {
-    return {"id": id, "name": name, "file": "", "change": "none", "added": 0, "removed": 0};
+    return {
+        "id": id,
+        "name": name,
+        "doc": "",
+        "file": "",
+        "change": "none",
+        "added": 0,
+        "removed": 0,
+    };
 }
 
 impl to_architecture(overview: any, group_pictures: dict[str, any]) -> dict[str, any] {
@@ -25,15 +33,39 @@ impl to_architecture(overview: any, group_pictures: dict[str, any]) -> dict[str,
         box_id = str(b["id"]);
         name = str(b["name"]);
         if b["outside"] {
-            ecosystem = box_id[len(ECOSYSTEM_PREFIX):]
-                if box_id.startswith(ECOSYSTEM_PREFIX)
-                else name;
+            if not box_id.startswith(ECOSYSTEM_PREFIX) {
+                continue;
+            }
+            ecosystem = box_id[len(ECOSYSTEM_PREFIX):];
             groups.append({
                 "name": name,
+                "doc": "",
                 "outside": True,
                 "file": "",
                 "line": 0,
                 "parts": [untouched_part(f"package:{ecosystem}:{m}", str(m)) for m in b["members"]],
+            });
+            continue;
+        }
+        if box_id.startswith(MODULE_PREFIX) {
+            counts = lines_of(b["mark"]);
+            groups.append({
+                "name": name,
+                "doc": str(b["doc"] or ""),
+                "outside": False,
+                "file": str(b["file"] or ""),
+                "line": int(b["line"] or 0),
+                "parts": [
+                    {
+                        "id": box_id,
+                        "name": name,
+                        "doc": str(b["doc"] or ""),
+                        "file": str(b["file"] or ""),
+                        "change": change_of(b["change"]),
+                        "added": counts[0],
+                        "removed": counts[1],
+                    },
+                ],
             });
             continue;
         }
@@ -45,13 +77,20 @@ impl to_architecture(overview: any, group_pictures: dict[str, any]) -> dict[str,
             for described in picture["boxes"] {
                 p: any = described;
                 part_id = str(p["id"]);
-                if p["outside"] or not part_id.startswith(MODULE_PREFIX) {
+                if p["outside"] {
+                    continue;
+                }
+                if not part_id.startswith(MODULE_PREFIX) {
+                    for member in p["members"] {
+                        parts.append(untouched_part(MODULE_PREFIX + str(member), str(member)));
+                    }
                     continue;
                 }
                 counts = lines_of(p["mark"]);
                 parts.append({
                     "id": part_id,
                     "name": str(p["name"]),
+                    "doc": str(p["doc"] or ""),
                     "file": str(p["file"] or ""),
                     "change": change_of(p["change"]),
                     "added": counts[0],
@@ -61,6 +100,7 @@ impl to_architecture(overview: any, group_pictures: dict[str, any]) -> dict[str,
         }
         groups.append({
             "name": name,
+            "doc": str(b["doc"] or ""),
             "outside": False,
             "file": str(b["file"] or ""),
             "line": int(b["line"] or 0),

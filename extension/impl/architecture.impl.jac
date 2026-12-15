@@ -237,7 +237,7 @@ impl ArchitectureView.read(neojac: str) -> dict[str, any] {
         pictures: dict[str, any] = {};
         for box in overview["boxes"] {
             b: any = box;
-            if b["outside"] {
+            if b["outside"] or str(b["id"]).startswith(MODULE_PREFIX) {
                 continue;
             }
             opened: any = await run_file(

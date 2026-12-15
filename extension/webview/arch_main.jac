@@ -1,3 +1,4 @@
+"""Starts the architecture diagram's page and connects it to the extension."""
 with entry {
     win: any = window;
     host: any = win.acquireVsCodeApi();

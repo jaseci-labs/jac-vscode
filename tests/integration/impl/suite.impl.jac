@@ -671,6 +671,8 @@ impl lsp_state(doc: any) -> str {
     diags = len(languages.getDiagnostics(doc.uri));
     return f"client state {state}, running {lsp.is_running()}, language {doc.languageId}, closed "
         f"{doc.isClosed}, {diags} diagnostics";
+}
+
 impl check_architecture(api: any) {
     if not await which("neojac") {
         print("      (skipped: neojac is not on PATH)");

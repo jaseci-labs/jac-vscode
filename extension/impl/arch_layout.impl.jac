@@ -307,6 +307,9 @@ impl build_tips(review: dict[str, any]) -> dict[str, str] {
         for part in group["parts"] {
             id = part["id"];
             out: list[str] = [f"<div class='tip-name'>{escape_xml(part['name'])}</div>"];
+            if part["doc"] {
+                out.append(f"<div class='tip-doc'>{escape_xml(part['doc'])}</div>");
+            }
             where = part["file"] or "no file";
             out.append(
                 f"<div class='tip-where'>{escape_xml(where)} · in {escape_xml(group['name'])}</div>"

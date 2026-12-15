@@ -1,3 +1,4 @@
+"""The Jac Architecture panel: runs neojac on the project, follows its changes and talks to the webview."""
 import from "vscode" { window, workspace, commands, Uri, ViewColumn, RelativePattern, Range }
 import from "crypto" { randomBytes }
 import from "path" { join, dirname, relative, sep }
@@ -84,6 +85,7 @@ glob ARCH_PAGE: str = """<!DOCTYPE html>
       }
       .tip-name { font-weight: 600; }
       .tip-where, .tip-foot { color: var(--muted); font-size: 12px; }
+      .tip-doc { font-size: 12px; line-height: 1.4; margin: 2px 0 4px; }
       .tip-change { margin-top: 4px; font-size: 12px; }
       .tip-head { margin-top: 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
       .tip-foot { margin-top: 8px; }

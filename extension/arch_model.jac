@@ -1,3 +1,4 @@
+"""Reads neojac's architecture output into the model the view draws: groups, files, connections and what changed."""
 glob ECOSYSTEM_PREFIX: str = "ecosystem:",
      MODULE_PREFIX: str = "module:",
      JAC_SUFFIX: str = ".jac",

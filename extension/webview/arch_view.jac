@@ -1,3 +1,4 @@
+"""The architecture diagram's page: drawing, zoom, pan, hover and selecting a file."""
 glob ZOOM_MIN: float = 0.3,
      ZOOM_MAX: float = 3.0,
      FIT_MAX: float = 1.3,

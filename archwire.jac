@@ -40,7 +40,13 @@ graph import extension {
     platform ++> architecture { which, neojac_exe_name }
     env_version ++> architecture { is_neojac }
     visual_debugger ++> architecture { fill_template }
-    arch_model ++> architecture { to_architecture, build_review, module_paths, module_file_of }
+    arch_model ++> architecture {
+        to_architecture,
+        build_review,
+        module_paths,
+        module_file_of,
+        MODULE_PREFIX,
+    }
     arch_layout ++> architecture { layout_diagram, render_svg, build_tips }
     architecture ++> main { ArchitectureView }
     host ++> commands { get_setting, update_setting, setting_target }

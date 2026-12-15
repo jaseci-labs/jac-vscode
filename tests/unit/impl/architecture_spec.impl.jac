@@ -43,6 +43,32 @@ impl register(suite: Suite) {
         },
     );
     suite.add_case(
+        "architecture: a module outside every layer is a group of its own, and a removed layer is "
+        "no group",
+        lambda {
+            overview: any = JSON.parse(
+                "{\"title\": \"p\", \"since\": \"main\", \"arrows\": [], \"boxes\": ["
+                    + "{\"id\": \"module:model\", \"name\": \"model\", \"doc\": \"The shapes of a "
+                        "ticket.\","
+                    + " \"members\": [], \"outside\": false, \"file\": \"model.jac\", \"line\": 1,"
+                    + " \"change\": \"changed\", \"mark\": \"~ +2 −0\"},"
+                    + "{\"id\": \"layer:shared\", \"name\": \"shared\", \"members\": [], "
+                        "\"outside\": true,"
+                    + " \"change\": \"removed\", \"mark\": \"− removed\"}]}",
+            );
+            architecture = to_architecture(overview, {});
+            expect_eq([g["name"] for g in architecture["groups"]], ["model"]);
+            model = architecture["groups"][0]["parts"][0];
+            expect_eq(model["id"], "module:model");
+            expect_eq(model["doc"], "The shapes of a ticket.");
+            expect_eq(model["added"], 2);
+            expect(
+                "The shapes of a ticket." in build_tips(build_review(architecture))["module:model"],
+                "the hover card shows what the module is for",
+            );
+        },
+    );
+    suite.add_case(
         "architecture: merges the names two wires carry between the same modules",
         lambda {
             links = sample_architecture()["links"];

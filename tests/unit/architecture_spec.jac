@@ -1,3 +1,4 @@
+"""Tests the architecture model and layout against neojac's output for a sample project."""
 glob OVERVIEW: str = """{
   "title": "helpdesk", "since": "main",
   "boxes": [
