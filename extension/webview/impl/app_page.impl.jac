@@ -54,21 +54,21 @@ impl AppPage.draw(msg: any) {
     self.el("body").hidden = False;
     picker = self.el("app");
     picker.innerHTML = "";
-    for name in msg.apps {
+    for name in msg["apps"] {
         option = self.doc.createElement("option");
         option.value = name;
         option.textContent = name;
         picker.appendChild(option);
     }
-    picker.value = msg.app;
-    picker.hidden = len(msg.apps) < 2;
-    self.el("title").hidden = len(msg.apps) > 1;
-    self.el("title").textContent = msg.app;
-    self.el("spaces").textContent = msg.spaces;
-    self.el("token").dataset.offer = "yes" if msg.signin else "";
-    if msg.built {
-        self.el("calls").innerHTML = msg.calls;
-        self.el("openapi").firstElementChild.textContent = msg.openapi;
+    picker.value = msg["app"];
+    picker.hidden = len(msg["apps"]) < 2;
+    self.el("title").hidden = len(msg["apps"]) > 1;
+    self.el("title").textContent = msg["app"];
+    self.el("spaces").textContent = msg["spaces"];
+    self.el("token").dataset.offer = "yes" if msg["signin"] else "";
+    if msg["built"] {
+        self.el("calls").innerHTML = msg["calls"];
+        self.el("openapi").firstElementChild.textContent = msg["openapi"];
     } else {
         self.el(
             "calls"
@@ -80,25 +80,27 @@ impl AppPage.draw(msg: any) {
 }
 
 impl AppPage.show_state(msg: any) {
-    running = bool(msg.running);
-    self.doc.body.classList.toggle("live", bool(msg.url));
-    self.el("run").hidden = bool(msg.busy);
-    self.el("stop").hidden = not msg.busy;
-    self.el("output").hidden = not msg.busy;
-    self.el("open").hidden = not msg.url;
-    self.el("address").textContent = msg.url
-        or ("Starting…" if running else ("Another app is running" if msg.busy else "Not running"));
+    running = bool(msg["running"]);
+    self.doc.body.classList.toggle("live", bool(msg["url"]));
+    self.el("run").hidden = bool(msg["busy"]);
+    self.el("stop").hidden = not msg["busy"];
+    self.el("output").hidden = not msg["busy"];
+    self.el("open").hidden = not msg["url"];
+    self.el("address").textContent = msg["url"]
+        or (
+            "Starting…" if running else ("Another app is running" if msg["busy"] else "Not running")
+        );
 }
 
 impl AppPage.show_status(msg: any) {
     self.el("main").hidden = True;
     self.el("body").hidden = True;
     self.el("status").style.display = "flex";
-    self.el("status-title").textContent = msg.title;
-    self.el("status-text").textContent = msg.text;
+    self.el("status-title").textContent = msg["title"];
+    self.el("status-text").textContent = msg["text"];
     detail = self.el("status-detail");
-    detail.textContent = msg.detail or "";
-    detail.hidden = not msg.detail;
+    detail.textContent = msg["detail"] or "";
+    detail.hidden = not msg["detail"];
 }
 
 impl AppPage.show_view(view: str) {
@@ -112,30 +114,30 @@ impl AppPage.show_view(view: str) {
 }
 
 impl AppPage.show_response(msg: any) {
-    call = self.el("calls").querySelector(f".call[data-index='{msg.index}']");
+    call = self.el("calls").querySelector(f".call[data-index='{msg["index"]}']");
     if not call {
         return;
     }
     result = call.querySelector(".result");
     result.innerHTML = "";
-    if msg.error {
+    if msg["error"] {
         line = self.doc.createElement("p");
         line.className = "error";
-        line.textContent = msg.error;
+        line.textContent = msg["error"];
         result.appendChild(line);
         return;
     }
     meta = self.doc.createElement("div");
     meta.className = "meta";
     status = self.doc.createElement("span");
-    status.className = "status " + ("ok" if msg.status < 400 else "bad");
-    status.textContent = str(msg.status);
+    status.className = "status " + ("ok" if msg["status"] < 400 else "bad");
+    status.textContent = str(msg["status"]);
     meta.appendChild(status);
     took = self.doc.createElement("span");
-    took.textContent = f"{msg.ms} ms" + (" · shortened" if msg.truncated else "");
+    took.textContent = f"{msg["ms"]} ms" + (" · shortened" if msg["truncated"] else "");
     meta.appendChild(took);
     body = self.doc.createElement("pre");
-    body.textContent = msg.body;
+    body.textContent = msg["body"];
     result.appendChild(meta);
     result.appendChild(body);
 }
