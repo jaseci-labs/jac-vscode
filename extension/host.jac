@@ -1,4 +1,4 @@
-"""Settings access and the workarounds for neojac's JavaScript interop (docs/BUGS.md, section 3)."""
+"""Settings access and the workarounds for neojac's JavaScript interop (docs/BUGS.md, section 2)."""
 
 import from "vscode" { workspace, ConfigurationTarget }
 import from js { js_global }

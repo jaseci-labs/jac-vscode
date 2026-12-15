@@ -1,6 +1,6 @@
 # Bugs found while rebuilding the extension
 
-Three lists. The first is bugs in the TypeScript version of this extension (`2026.11.26`, `be5f44a`) that this rewrite fixes. The second is bugs in the Jac compiler and runtime (jac 0.40.3) that we hit while writing an extension in Jac. The third is neojac issues this branch works around.
+Three lists. The first is bugs in the TypeScript version of this extension (`2026.11.26`, `be5f44a`) that this rewrite fixes. The second is neojac issues this branch works around. The third is bugs in the jac language server that users of jac see through the extension.
 
 ## 1. TypeScript version
 
@@ -48,27 +48,7 @@ Three lists. The first is bugs in the TypeScript version of this extension (`202
 | Unquoted file path in the run terminal breaks on spaces | `src/utils/jacRunner.ts` | Shell-aware quoting (bash, zsh, fish, PowerShell, cmd) |
 | Listeners are never disposed | | All go through `context.subscriptions` |
 
-## 2. Jac compiler and runtime (jac 0.40.3, JavaScript target)
-
-Each one was reproduced on jac 0.40.3 and its cause found in jaseci `main` (f4408f0c6, 2026-12-02), where all four are still present. Paths are under `jac/jaclang/compiler/backends/es/`.
-
-| Bug | Effect | Cause | Workaround |
-|---|---|---|---|
-| `obj.get(...)`, `.update`, `.clear`, `.pop`, `.keys` ... on a plain JS object runs the Python dict method, not the object's own function | VS Code's `getConfiguration()` and output channels are plain objects, so `config.get()` always returned the default and `update`/`clear` did nothing | `jac_runtime_js.jac:464`: `poly.call` checks `_isdict` and the dict table before the object's own method | Was `call_host` (`Reflect.apply`). Fixed in neojac, so this branch calls the methods directly |
-| A Jac name that is a JavaScript reserved word (`debugger`, `var`, `this`, `const` ...) is emitted unchanged | `import from "vscode" { debug as debugger }` compiles, then esbuild fails with "Expected identifier" | Nothing checks names against JS reserved words (`impl/es_unparse.impl.jac:492`, `gen_identifier` returns the name as-is) | Rename the alias |
-| `import "x" as y;` drops `as y` | Emits `import "x";`, so `y` is undefined at runtime. No compile error | `esast_gen_pass.impl/imports.impl.jac:211` only reads `ModuleItem`, so `ModulePath.alias` is never used | `import from "x" { * as y }` |
-| The runtime prelude defines `builtin.format` twice | esbuild warns on every build | `jac_runtime_js.jac:1434` is a dead stub, `:1552` the real one | Was `--log-override:duplicate-object-key=silent`. The neojac build does not use this prelude |
-
-Not bugs, but easy to trip on:
-
-- `def init` in an `obj` is a custom constructor by design, so it replaces the generated one. Use another name for a plain method.
-- `root`, `entry`, `graph`, `test`, `obj`, `getter`, `exit` are keywords. Rename, or escape with backticks.
-- `jac run` starts a dev server only for files pinned to `client` in `[placement.pins]`.
-- The single binary ignores `PYTHONPATH` on purpose (jaseci #7047). Tools that inject modules, like debugpy, need the embedded interpreter.
-- `jac format` is now `jac fmt`.
-- An edge needs typed endpoints: `edge Road: City --> City {}`.
-
-## 3. neojac (0.6.14, `node` space)
+## 2. neojac (0.6.14, `node` space)
 
 This branch runs on neojac. These are the neojac issues that still need code here. Repros are in the neojac issue list (numbers below).
 
@@ -84,9 +64,9 @@ This branch runs on neojac. These are the neojac issues that still need code her
 | f-strings emit a redundant `?? "None"` (#6) | esbuild warns on every f-string | The build silences that esbuild warning (`--log-override:suspicious-nullish-coalescing=silent`) |
 | `None` is `undefined` in JavaScript, so a JSON `null` is not `None`, and reading a key a parsed JSON object lacks raises AttributeError | A missing or `null` field can't be tested with `== None` | `tests/unit/impl/grammar_spec.impl.jac`: `opt(o, key)` reads a field with `Object.hasOwn`, and the cases file leaves out empty fields |
 
-Fixed in neojac, so no workaround here: `obj.get()` and other method calls on JS objects (section 2, first row), and `*args` spreading into JS functions.
+Fixed in neojac, so no workaround here: `obj.get()` and other method calls on JS objects, and `*args` spreading into JS functions.
 
-## 4. The jac language server (jac 0.40.3)
+## 3. The jac language server (jac 0.40.3)
 
 Not the extension's bugs, but users see them through it.
 
