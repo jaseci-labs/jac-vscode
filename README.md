@@ -1,207 +1,100 @@
-<div align="center">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jaseci-labs/jac-vscode/main/assets/icon.png" alt="Jac" width="96" />
+</p>
 
-<img src="assets/icon.png" alt="Jac" width="120" />
+<h1 align="center">Jac for VS Code</h1>
 
-# Jac for VS Code
+<p align="center">
+  Language support for <a href="https://www.jaclang.org">Jac</a>: errors as you type, hover, go-to-definition,<br/>
+  completion, formatting, Run, Debug and a live graph view. Works with <b>jac</b> and <b>neojac</b>.
+</p>
 
-**The Jac language extension for VS Code, written entirely in Jac.**
+## Getting started
 
-Highlighting, a language server, Run and Debug, and a live graph visualizer.<br/>
-Every line of the extension is Jac, compiled to JavaScript by neojac.
+**1. Install Jac** if you don't have it. Either one works.
 
-[![CI](https://github.com/jaseci-labs/jac-vscode/actions/workflows/ci.yml/badge.svg?branch=neojac)](https://github.com/jaseci-labs/jac-vscode/actions/workflows/ci.yml?query=branch%3Aneojac)
-![Written in Jac](https://img.shields.io/badge/written%20in-100%25%20Jac-1e415e)
-![neojac](https://img.shields.io/badge/neojac-0.6.14-2b7bb9)
-![VS Code](https://img.shields.io/badge/VS%20Code-1.96%2B-007ACC?logo=visualstudiocode&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green)
+**jac** (macOS and Linux; on Windows, use WSL):
 
-[Features](#features) · [Compared with the TypeScript version](#compared-with-the-typescript-version) · [Debugging](#debugging) · [Building](#building) · [Bugs fixed](docs/BUGS.md)
+```sh
+curl -fsSL https://raw.githubusercontent.com/jaseci-labs/jaseci/main/scripts/install.sh | bash
+```
 
-This branch builds with neojac 0.6.14. The same extension built with jac 0.40.3 is on the `jac-native` branch.
+**neojac** (macOS and Linux; on Windows, run the setup program from the [neojac releases](https://github.com/jaseci-labs/neojac/releases/latest)):
 
-</div>
+```sh
+curl -fsSL https://github.com/jaseci-labs/neojac/releases/latest/download/install.sh | bash
+```
 
----
-
-## Highlights
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 100% Jac
-The extension, its tests, the graph webview and the build script are all Jac. No TypeScript, no hand-written HTML or JS, no `package.json` in the repo.
-
-</td>
-<td width="33%" valign="top">
-
-### Debugging
-Breakpoints in `.jac` files with the single `jac` binary, pip installs and on Windows. `"type": "jacdebug"` in `launch.json` works.
-
-</td>
-<td width="33%" valign="top">
-
-### Live graph view
-While paused, see the nodes and edges of your Jac graph for the selected stack frame. It updates in place as you step.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### Environment picker
-Finds every Jac on your machine: global, venv, conda, uv, pipx, pyenv, `jac-<version>` binaries and source builds. Versions load without running `jac`.
-
-</td>
-<td valign="top">
-
-### Language server
-Diagnostics, hover, go-to-definition, completion and formatting from `jac lsp`, plus Lintfix. Can be switched off and on without a reload.
-
-</td>
-<td valign="top">
-
-### neojac support
-Select `neojac` and the language server, Run, Serve and Lintfix use it. In a neojac project, Run and Serve find the apps in `archwire.jac` and run `neojac run <app>` or `neojac dev <app>` from the project folder, asking which app when there are several. Debug is jac only. It is listed in its own section with its own version ranking.
-
-</td>
-</tr>
-</table>
+**2. Open a `.jac` file.** The extension finds your Jac and shows its version in the status bar. That's it.
 
 ## Features
 
-| Feature | What you get |
-|---|---|
-| **Syntax highlighting** | `.jac` and `jac.toml`, with file icons, bracket matching and comment toggling |
-| **Language server** | Errors as you type, hover, go-to-definition, completion, formatting |
-| **Environment picker** | Every Jac install on your machine, newest recommended, version in the status bar |
-| **Run / Serve** | Run the current file in a terminal. Serve uses `jac serve` or `jac run --serve`, whichever your Jac has. In a neojac project, runs its app with `neojac run` or `neojac dev` |
-| **Debugging** | Breakpoints, stepping and variables through the Python Debugger |
-| **Graph visualizer** | Live nodes and edges of the Jac graph while paused |
-| **Lintfix** | Fix lint issues and format in one step, even in files with type errors |
-| **Token inspector** | Dump the TextMate scopes of the current file (developer mode) |
-| **Highlighting-only mode** | Turn the language server off and on, no reload needed |
+### Errors as you type
 
-## Compared with the TypeScript version
+Problems are underlined as you write, with the message on hover and in the Problems panel.
 
-It does everything the TypeScript version (2026.11.26) did and fixes 30 of its bugs. Some of them:
+<img src="https://raw.githubusercontent.com/jaseci-labs/jac-vscode/main/docs/images/errors.png" alt="An unknown name underlined in red, with its error message" width="560" />
 
-| TypeScript version | This version |
-|---|---|
-| Debug fails with the single `jac` binary and on Windows | Launches jac's own interpreter, works on every install |
-| `"type": "jacdebug"` in `launch.json` does nothing | Resolved into a working debug session |
-| Won't activate without the Python extension | The Python Debugger is offered only when you first debug |
-| Graph always shows the top frame and keeps stale nodes | Follows the selected frame and updates in place |
-| vis-network loaded from a CDN with no pinned version or CSP | Bundled locally under a strict CSP |
-| Runs `jac --version` on every install at every startup | Reads versions from jac's cache, no subprocess |
-| `syntaxHighlightingOnly` needs a window reload | Applied live |
-| Lintfix refuses to run on any error | Runs, and warns only about syntax errors |
+### Hover, go to definition, completion
 
-The full list, with file and line references, is in [docs/BUGS.md](docs/BUGS.md).
+Hover over a name to see its type. `Ctrl`+click (`Cmd`+click on a Mac) jumps to where it's defined.
 
-## Commands
+<img src="https://raw.githubusercontent.com/jaseci-labs/jac-vscode/main/docs/images/hover.png" alt="Hovering over a function call shows its signature" width="560" />
 
-| Command | What it does |
-|---|---|
-| `Jac: Select Environment` | Pick the `jac` or `neojac` to use |
-| `Jac: Run` / `Jac: Serve` | Run the current file in a terminal, or the project's app with neojac |
-| `Jac: Debug` | Debug the current file with the graph visualizer open |
-| `Jac: Visualize Graph` | Open the graph visualizer |
-| `Jac: Restart Language Server` | Restart `jac lsp` or `neojac lsp` |
-| `Lintfix Format` | Apply lint fixes and format |
-| `Jac: Toggle Developer Mode` | Show developer commands |
-| `Jac: Inspect Token Scopes` | Print TextMate scopes (developer mode) |
+### Pick your Jac
 
-## Debugging
+The extension finds jac and neojac on your PATH and in the usual install folders, and jac in virtual environments, conda, uv, pipx and pyenv. Click the version in the status bar, or run **Jac: Select Environment**, to switch.
 
-Press **F5** on a `.jac` file, or add this to `launch.json`:
+<img src="https://raw.githubusercontent.com/jaseci-labs/jac-vscode/main/docs/images/environment-picker.png" alt="The environment picker listing neojac and two jac versions" width="640" />
+
+### Run and Serve
+
+Click ▷ in the editor's title bar to run the current file. In a neojac project, it runs the project's app instead, and asks which one if there are several. **Jac: Serve** serves the file with jac. In a neojac project, it starts the app with `neojac dev`, which rebuilds and restarts it as you edit.
+
+### Debug, with a live graph
+
+Choose **Debug** from the ▷ menu, or press **F5**. Set breakpoints, step, and inspect variables. **Debug** also opens a graph view next to your code (with F5, run **Jac: Visualize Graph**): while paused, it shows the nodes and edges of your Jac graph and updates as you step.
+
+The first time you debug, the extension offers to install the Python Debugger, which it needs. Debugging needs **jac**: neojac compiles to native code, which the Python Debugger can't step through.
+
+To set arguments or a working folder, add this to `.vscode/launch.json`:
 
 ```json
-{ "type": "jacdebug", "request": "launch", "name": "Jac: Debug Current File", "program": "${file}" }
+{
+  "type": "jacdebug",
+  "request": "launch",
+  "name": "Debug Jac file",
+  "program": "${file}",
+  "args": []
+}
 ```
 
-`args`, `cwd`, `env`, `console`, `justMyCode` and `stopOnEntry` are passed through. The first time you debug, the extension offers to install the Python Debugger (`ms-python.debugpy`).
+`cwd`, `env`, `console`, `justMyCode` and `stopOnEntry` work too.
 
-Debugging needs jac. neojac has no Jac debugger yet, so with neojac selected, Debug says so and asks you to pick a jac.
+### Lintfix
+
+Right-click in a `.jac` file and choose **Lintfix Format** to fix lint issues and format the file in one step.
 
 ## Settings
 
-| Setting | Default | |
-|---|---|---|
-| `jaclang-extension.syntaxHighlightingOnly` | `false` | Highlighting only, no language server |
-| `jaclang-extension.developerMode` | `false` | Show developer commands |
-| `jaclang-extension.showServeCommand` | `false` | Show Serve in the editor title bar |
-
-## Building
-
-You need Node 20+, neojac 0.6.14 and VS Code 1.96+.
-
-```sh
-neojac install                      # npm packages from jac.toml
-neojac run build -- --package       # builds build/jac.vsix
-code --install-extension build/jac.vsix
-```
-
-`jac.toml` holds the npm dependencies, the VS Code manifest and the language configurations. `archwire.jac` lists the spaces (the extension, the webview, the test suites and the build script) and which names each module takes from another. The build turns it all into a ready-to-ship extension:
-
-```mermaid
-flowchart LR
-    A["extension/*.jac"] -->|neojac emit-js| B["JavaScript"]
-    B -->|esbuild| C["out/extension.js<br/>out/webview.js"]
-    T["jac.toml"] -->|neojac run build| D["package.json<br/>language configs"]
-    C --> E["build/jac.vsix"]
-    D --> E
-```
-
-<details>
-<summary><b>Testing</b></summary>
-
-<br/>
-
-376 tests: 356 unit tests in plain Node, and 20 integration tests that drive a real VS Code window.
-
-- The unit tests include 284 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token. They came over from the TypeScript version's jest suites; add a case there when you change a grammar.
-- The integration tests start the language server and ask it for hover, definitions, the outline and completions, run Lintfix on good and broken files, take the line Run sends to the terminal and run it, stop at a breakpoint and check that the graph panel draws. They do this for `jac`, and again for `neojac` when it is on PATH (skipped otherwise).
-
-```sh
-neojac run build -- --tests                   # also builds the suites into out/tests
-node out/tests/unit/run_unit.js               # plain Node, with a small vscode stub
-node out/tests/integration/run_integration.js # inside VS Code (downloads it unless VSCODE_EXECUTABLE is set)
-```
-
-| Variable | |
+| Setting | What it does |
 |---|---|
-| `VSCODE_EXECUTABLE` | Use an installed VS Code instead of downloading one |
-| `JAC_TEST_BIN` | Folder put first on PATH, so the tests use that `jac` or `neojac` |
-| `JAC_TEST_DEBUG_EXTS` | An extensions folder (e.g. `~/.vscode/extensions`) to link the Python Debugger from, which turns on the real breakpoint test |
-| `JAC_TEST_INSTALL_DEBUGPY` | Set to `1` to install the Python Debugger into the test instance (what CI does) |
-| `JAC_TEST_EXTENSION` | An unpacked `.vsix` to test, instead of `build/extension` |
-| `JAC_TEST_GREP` | Run only the tests whose names contain this text; `a\|b` for several |
+| `jaclang-extension.syntaxHighlightingOnly` | Highlighting only: turns off the language server, and hides the status bar version and the Run and Debug buttons |
+| `jaclang-extension.showServeCommand` | Adds a Serve button to the editor's title bar |
+| `jaclang-extension.developerMode` | Shows **Jac: Restart Language Server** in the title bar and **Jac: Inspect Token Scopes** in the Command Palette |
 
-</details>
+## Troubleshooting
 
-<details>
-<summary><b>Project layout</b></summary>
+**No errors or hover:** check that the status bar shows a Jac version. If it doesn't, run **Jac: Select Environment**.
 
-<br/>
+**With jac, some files get no errors or hover after VS Code reopens several Jac tabs at once:** jac's language server only checks the last file opened in a burst. Make any edit in the file, or close and reopen it. neojac isn't affected.
 
-```
-extension/   the extension, in Jac (webview/ is the graph visualizer page)
-tests/       unit + integration suites (Jac), fixture workspace
-scripts/     build.jac, run as the `build` app
-*/impl/      the bodies of the functions declared in the folder above
-archwire.jac spaces, apps and imports between modules
-jac.toml     npm dependencies, VS Code manifest, language configurations
-syntaxes/    TextMate grammars
-docs/        BUGS.md, CHANGELOG.md
-```
-
-</details>
+**Anything else:** [open an issue](https://github.com/jaseci-labs/jac-vscode/issues) with your Jac version and what the **Jac Language Server** channel of the Output panel shows.
 
 ---
 
-<div align="center">
-
-Built in [Jac](https://www.jac-lang.org/). MIT licensed.
-
-</div>
+<p align="center">
+  <a href="https://github.com/jaseci-labs/jac-vscode/blob/main/docs/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/jaseci-labs/jac-vscode/blob/main/docs/DEVELOPING.md">Contributing</a> ·
+  <a href="https://github.com/jaseci-labs/jac-vscode/blob/main/LICENSE">MIT License</a>
+</p>
