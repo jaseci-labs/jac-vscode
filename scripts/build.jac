@@ -51,6 +51,7 @@ with entry {
     emit("ext");
     emit("web");
     emit("archweb");
+    emit("appweb");
     bundle("ext", "extension/main", os.path.join(STAGE, "out", "extension.js"), minify);
     bundle("web", "extension/webview/main", os.path.join(STAGE, "out", "webview.js"), minify, True);
     bundle(
@@ -59,6 +60,9 @@ with entry {
         os.path.join(STAGE, "out", "architecture.js"),
         minify,
         True,
+    );
+    bundle(
+        "appweb", "extension/webview/app_main", os.path.join(STAGE, "out", "app.js"), minify, True
     );
     if with_tests {
         out = os.path.join(ROOT, "out", "tests");

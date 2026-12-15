@@ -13,6 +13,7 @@ impl main {
         textmate_tests,
         grammar_tests,
         architecture_tests,
+        app_tests,
     ] {
         register(suite);
     }

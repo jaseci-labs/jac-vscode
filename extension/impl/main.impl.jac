@@ -14,6 +14,8 @@ impl JacExtension.activate -> any {
     register_debug_provider(self.context, self.env_manager);
     self.architecture = ArchitectureView(context=self.context, env_manager=self.env_manager);
     self.architecture.register();
+    self.app = AppView(context=self.context, architecture=self.architecture);
+    self.app.register();
     subs.append(
         workspace.onDidChangeConfiguration(
             lambda (e: any) { start_task(self.on_config_change(e)); }
@@ -28,6 +30,7 @@ impl JacExtension.activate -> any {
         "getLspManager": lambda -> any { return self.lsp; },
         "getVisualDebugger": lambda -> any { return self.visual_debugger; },
         "getArchitectureView": lambda -> any { return self.architecture; },
+        "getAppView": lambda -> any { return self.app; },
         "ready": self.ready,
     });
 }

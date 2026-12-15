@@ -93,3 +93,5 @@ async def sent_line(command: str, sent: list[str]) -> str;
 
 def lsp_state(doc: any) -> str;
 async def check_architecture(api: any);
+
+async def check_app(api: any);

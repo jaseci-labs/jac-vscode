@@ -20,4 +20,5 @@ glob CMD_RUN_FILE = "jaclang-extension.runCurrentFile",
      CMD_VISUALIZE = "jaclang-extension.visualizeGraph",
      CMD_INSPECT_SCOPES = "jaclang-extension.inspectTokenScopes",
      CMD_LINTFIX_FORMAT = "jac.lintfixFormat",
-     CMD_SHOW_ARCHITECTURE = "jaclang-extension.showArchitecture";
+     CMD_SHOW_ARCHITECTURE = "jaclang-extension.showArchitecture",
+     CMD_SHOW_APP = "jaclang-extension.showApp";

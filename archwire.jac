@@ -11,6 +11,7 @@ graph spaces {
     space ext: node { entry extension.main; }
     space web: browser { entry extension.webview.main; }
     space archweb: browser { entry extension.webview.arch_main; }
+    space appweb: browser { entry extension.webview.app_main; }
     space unit: node { entry tests.unit.run_unit; }
     space integration: node { entry tests.integration.run_integration; }
     space suite: node { entry tests.integration.suite; }
@@ -49,6 +50,22 @@ graph import extension {
     }
     arch_layout ++> architecture { layout_diagram, render_svg, build_tips }
     architecture ++> main { ArchitectureView }
+    constants ++> app_view { CMD_SHOW_APP }
+    host ++> app_view { start_task, to_js }
+    proc ++> app_view { run_file }
+    visual_debugger ++> app_view { fill_template }
+    app_model ++> app_view {
+        apps_of,
+        http_calls,
+        call_body,
+        listen_variable,
+        listening_url,
+        pretty_json,
+        render_calls,
+        SIGN_IN,
+    }
+    arch_layout ++> app_model { escape_xml }
+    app_view ++> main { AppView }
     host ++> commands { get_setting, update_setting, setting_target }
     env_version ++> commands { is_neojac }
     runner ++> commands { run_in_terminal, serve_args, active_jac_file, run_neojac }
@@ -118,11 +135,13 @@ graph import extension {
 graph import extension.webview {
     graph_view ++> main { GraphView }
     arch_view ++> arch_main { ArchView }
+    app_page ++> app_main { AppPage }
 }
 
 graph import tests {
     harness ++> integration.suite { Suite, expect, expect_eq, wait_for, sleep, jsobj }
     harness ++> unit.architecture_spec { Suite, expect, expect_eq }
+    harness ++> unit.app_spec { Suite, expect, expect_eq }
     harness ++> unit.debugger_spec { Suite, expect, expect_eq }
     harness ++> unit.env_detect_spec { Suite, expect, expect_eq }
     harness ++> unit.env_manager_spec { Suite, expect, expect_eq, jsobj }
@@ -159,6 +178,14 @@ graph import {
         build_tips,
         escape_xml,
         clip_text,
+    }
+    extension.app_model ++> tests.unit.app_spec {
+        apps_of,
+        http_calls,
+        call_body,
+        listen_variable,
+        listening_url,
+        render_calls,
     }
     extension.debugger ++> tests.unit.debugger_spec {
         parse_probe,
@@ -244,5 +271,6 @@ graph import tests.unit {
     textmate_spec ++> run_unit { register as textmate_tests }
     grammar_spec ++> run_unit { register as grammar_tests }
     architecture_spec ++> run_unit { register as architecture_tests }
+    app_spec ++> run_unit { register as app_tests }
     fs_helpers ++> run_unit { temp_dir }
 }

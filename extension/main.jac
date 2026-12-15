@@ -10,6 +10,7 @@ obj JacExtension {
         lsp: any = None,
         visual_debugger: any = None,
         architecture: any = None,
+        app: any = None,
         ready: any = None;
 
     def postinit;

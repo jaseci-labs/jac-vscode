@@ -75,6 +75,10 @@ To set arguments or a working folder, add this to `.vscode/launch.json`:
 
 In a neojac project, run **Jac: Show Architecture**. It draws the layers and modules of `archwire.jac` as a diagram and marks the modules that changed on your branch. Click a module to see its changes, and hover over one to see what it is for and what it takes and gives.
 
+### Run a neojac app and try its calls
+
+In a neojac project, run **Jac: Show App**. **Run** starts the app on a free port, **Open page** shows its page inside VS Code, and every call the app serves gets a form and a **Call** button, with the reply shown under it, much like FastAPI's docs page. Calls that need a signed-in user take a session token. The OpenAPI tab shows the document the build wrote, ready to copy. Closing the panel stops the app.
+
 ### Lintfix
 
 Right-click in a `.jac` file and choose **Lintfix Format** to fix lint issues and format the file in one step.
