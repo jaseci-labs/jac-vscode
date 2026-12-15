@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.16
+
+A clearer Marketplace page: how to install jac or neojac, and what each feature does. The extension itself is unchanged.
+
 ## 2026.12.15
 
 The extension is rebuilt from the ground up. Your commands and settings stay the same.
