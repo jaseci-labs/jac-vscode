@@ -1,6 +1,6 @@
 [project]
 name = "jaclang-extension"
-version = "2026.12.2"
+version = "2026.12.15"
 description = "Jac is a programming language for the era of AI and Cloud that super-sets Python. This extension provides syntax highlighting , completion, formatting, and linting for Jac."
 license = "MIT"
 # Not neojac source: the jac samples kept for the grammar, build output and the test workspace
