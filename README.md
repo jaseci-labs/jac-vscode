@@ -158,7 +158,10 @@ flowchart LR
 
 <br/>
 
-369 tests: 356 unit tests in plain Node, and 13 integration tests that drive a real VS Code window. The unit tests include 284 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token; add a case there when you change a grammar. They start the language server, stop at a breakpoint and check that the graph panel draws. Most of them need `jac` on PATH; the neojac test runs when `neojac` is on PATH too, and is skipped otherwise.
+376 tests: 356 unit tests in plain Node, and 20 integration tests that drive a real VS Code window.
+
+- The unit tests include 284 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token. They came over from the TypeScript version's jest suites; add a case there when you change a grammar.
+- The integration tests start the language server and ask it for hover, definitions, the outline and completions, run Lintfix on good and broken files, take the line Run sends to the terminal and run it, stop at a breakpoint and check that the graph panel draws. They do this for `jac`, and again for `neojac` when it is on PATH (skipped otherwise).
 
 ```sh
 neojac run build -- --tests                   # also builds the suites into out/tests
@@ -173,6 +176,7 @@ node out/tests/integration/run_integration.js # inside VS Code (downloads it unl
 | `JAC_TEST_DEBUG_EXTS` | An extensions folder (e.g. `~/.vscode/extensions`) to link the Python Debugger from, which turns on the real breakpoint test |
 | `JAC_TEST_INSTALL_DEBUGPY` | Set to `1` to install the Python Debugger into the test instance (what CI does) |
 | `JAC_TEST_EXTENSION` | An unpacked `.vsix` to test, instead of `build/extension` |
+| `JAC_TEST_GREP` | Run only the tests whose names contain this text; `a\|b` for several |
 
 </details>
 

@@ -1,4 +1,4 @@
-"""A small test runner for the unit and integration suites."""
+"""A small test runner for the unit and integration suites; JAC_TEST_GREP picks tests by name."""
 
 import from js { js_global }
 

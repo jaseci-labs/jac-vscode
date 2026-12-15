@@ -82,5 +82,17 @@ This branch runs on neojac. These are the neojac issues that still need code her
 | A type-only import (`IGrammar` from vscode-textmate) is emitted as a runtime import and crashes (#5) | `SyntaxError` at load | Not imported; typed as `any` |
 | `setTimeout` is an unknown name (#8) | Compile error with no hint | `js_global("setTimeout")` |
 | f-strings emit a redundant `?? "None"` (#6) | esbuild warns on every f-string | The build silences that esbuild warning (`--log-override:suspicious-nullish-coalescing=silent`) |
+| `None` is `undefined` in JavaScript, so a JSON `null` is not `None`, and reading a key a parsed JSON object lacks raises AttributeError | A missing or `null` field can't be tested with `== None` | `tests/unit/impl/grammar_spec.impl.jac`: `opt(o, key)` reads a field with `Object.hasOwn`, and the cases file leaves out empty fields |
 
 Fixed in neojac, so no workaround here: `obj.get()` and other method calls on JS objects (section 2, first row), and `*args` spreading into JS functions.
+
+## 4. The jac language server (jac 0.40.3)
+
+Not the extension's bugs, but users see them through it.
+
+| Issue | Effect | Here |
+|---|---|---|
+| Files sent in one burst of `didOpen` are left unchecked, but for the last | After a server restart, or when VS Code reopens several Jac tabs, hover, definitions and the outline answer nothing in all but one of them until the file is edited | The integration test of these features writes a new file and opens it alone |
+| The outline (`textDocument/documentSymbol`) is sometimes empty in a long session while hover and definitions answer | The Outline view and breadcrumbs go blank | The integration test reports a missing jac outline as a warning; it is strict for neojac |
+| The server writes its progress to stderr | The output channel shows every line as `✖ Error` | Nothing |
+

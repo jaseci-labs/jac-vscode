@@ -4,7 +4,13 @@ impl Suite.add_case(name: str, body: any) {
 
 impl Suite.run_all -> int {
     print(f"\n{self.title}");
-    for c in self.cases {
+    env: any = js_global("process").env;
+    grep: str = env["JAC_TEST_GREP"] if js_global("Object").hasOwn(env, "JAC_TEST_GREP") else "";
+    chosen = [c for c in self.cases if any([g in c.name for g in grep.split("|")])];
+    if grep {
+        print(f"  (JAC_TEST_GREP={grep}: {len(chosen)} of {len(self.cases)} tests)");
+    }
+    for c in chosen {
         try {
             await js_global("Promise").resolve(c.body());
             print(f"  ✓ {c.name}");
@@ -13,7 +19,7 @@ impl Suite.run_all -> int {
             print(f"  ✗ {c.name}\n      {e}");
         }
     }
-    print(f"\n{len(self.cases) - len(self.failed)} passed, {len(self.failed)} failed");
+    print(f"\n{len(chosen) - len(self.failed)} passed, {len(self.failed)} failed");
     return len(self.failed);
 }
 

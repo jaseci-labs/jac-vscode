@@ -104,7 +104,7 @@ graph import extension.webview {
 }
 
 graph import tests {
-    harness ++> integration.suite { Suite, expect, expect_eq, wait_for, sleep }
+    harness ++> integration.suite { Suite, expect, expect_eq, wait_for, sleep, jsobj }
     harness ++> unit.debugger_spec { Suite, expect, expect_eq }
     harness ++> unit.env_detect_spec { Suite, expect, expect_eq }
     harness ++> unit.env_manager_spec { Suite, expect, expect_eq, jsobj }
@@ -120,7 +120,11 @@ graph import tests {
 
 graph import {
     edge Ext: ext --> checks;
-    extension.visual_debugger ++> tests.integration.suite { graph_expression, decode_graph_result }
+    extension.visual_debugger ++> tests.integration.suite {
+        graph_expression,
+        decode_graph_result,
+        BUILTIN_MODULES,
+    }
     extension.platform ++> tests.integration.suite { which }
     extension.debugger ++> tests.unit.debugger_spec {
         parse_probe,
