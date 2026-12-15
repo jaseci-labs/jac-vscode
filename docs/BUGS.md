@@ -68,7 +68,7 @@ Not bugs, but easy to trip on:
 - `jac format` is now `jac fmt`.
 - An edge needs typed endpoints: `edge Road: City --> City {}`.
 
-## 3. neojac (0.6.12, `node` space)
+## 3. neojac (0.6.14, `node` space)
 
 This branch runs on neojac. These are the neojac issues that still need code here. Repros are in the neojac issue list (numbers below).
 

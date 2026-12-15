@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  NEOJAC_VERSION: 0.6.12
+  NEOJAC_VERSION: 0.6.14
 
 jobs:
   release-vsce:
