@@ -1,3 +1,5 @@
+"""Paths and executables across Linux, macOS and Windows."""
+
 import from "os" { homedir }
 import from "process" { env, platform }
 import from "path" { join, delimiter, isAbsolute, sep }

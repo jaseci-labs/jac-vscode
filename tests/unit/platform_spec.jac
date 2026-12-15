@@ -1,3 +1,5 @@
+"""Tests of paths and executable lookup."""
+
 import from "fs" { symlinkSync }
 import from "path" { join }
 

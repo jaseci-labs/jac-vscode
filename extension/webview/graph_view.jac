@@ -1,3 +1,5 @@
+"""Drawing the Jac graph with vis-network inside the visual debugger panel."""
+
 def edge_key(e: any) -> str;
 
 def with_edge_id(e: any) -> any;

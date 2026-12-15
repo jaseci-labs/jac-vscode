@@ -1,3 +1,5 @@
+"""Integration tests that drive the extension inside a real VS Code window."""
+
 import from "vscode" {
     window,
     workspace,

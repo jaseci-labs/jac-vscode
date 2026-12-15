@@ -1,3 +1,5 @@
+"""The version of a jac or neojac binary, read from its files where possible and cached by its hash."""
+
 import from "path" { join, dirname, basename }
 import from "process" { env }
 import from "node:buffer" { Buffer }

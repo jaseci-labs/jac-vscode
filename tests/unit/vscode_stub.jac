@@ -1,3 +1,5 @@
+"""A stand-in for the vscode module, so unit tests run without VS Code."""
+
 import from js { js_global }
 def jsobj(d: dict[str, any]) -> any;
 

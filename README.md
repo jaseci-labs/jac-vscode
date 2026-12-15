@@ -11,13 +11,13 @@ Every line of the extension is Jac, compiled to JavaScript by neojac.
 
 [![CI](https://github.com/jaseci-labs/jac-vscode/actions/workflows/ci.yml/badge.svg?branch=neojac)](https://github.com/jaseci-labs/jac-vscode/actions/workflows/ci.yml?query=branch%3Aneojac)
 ![Written in Jac](https://img.shields.io/badge/written%20in-100%25%20Jac-1e415e)
-![neojac](https://img.shields.io/badge/neojac-0.5.8-2b7bb9)
+![neojac](https://img.shields.io/badge/neojac-0.6.12-2b7bb9)
 ![VS Code](https://img.shields.io/badge/VS%20Code-1.96%2B-007ACC?logo=visualstudiocode&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 [Features](#features) · [Compared with the TypeScript version](#compared-with-the-typescript-version) · [Debugging](#debugging) · [Building](#building) · [Bugs fixed](docs/BUGS.md)
 
-This branch builds with neojac 0.5.8. The same extension built with jac 0.40.3 is on the `jac-native` branch.
+This branch builds with neojac 0.6.12. The same extension built with jac 0.40.3 is on the `jac-native` branch.
 
 </div>
 
@@ -134,7 +134,7 @@ Debugging needs jac. neojac has no Jac debugger yet, so with neojac selected, De
 
 ## Building
 
-You need Node 20+, neojac 0.5.8 and VS Code 1.96+.
+You need Node 20+, neojac 0.6.12 and VS Code 1.96+.
 
 ```sh
 neojac install                      # npm packages from jac.toml

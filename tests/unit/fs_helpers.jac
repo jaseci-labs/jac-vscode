@@ -1,3 +1,5 @@
+"""Temporary folders, fake venvs and fake dev builds for the unit tests."""
+
 import from "fs" { mkdtempSync, mkdirSync, writeFileSync, chmodSync }
 import from "os" { tmpdir }
 import from "path" { join, dirname }

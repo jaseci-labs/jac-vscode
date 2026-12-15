@@ -1,3 +1,5 @@
+"""Run and Serve in a terminal: shell quoting, and a neojac project's apps from its archwire.jac."""
+
 import from "vscode" { window, env as vsenv }
 import from "path" { dirname, join }
 import from "fs" { existsSync, readFileSync }

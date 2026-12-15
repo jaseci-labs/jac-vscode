@@ -1,3 +1,5 @@
+"""Tests of choosing, listing and remembering environments."""
+
 import from "vscode" { window, workspace }
 import from "path" { join }
 import from "fs" { symlinkSync, utimesSync }

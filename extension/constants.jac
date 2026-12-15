@@ -1,3 +1,5 @@
+"""Command ids, setting keys and names the rest of the extension shares."""
+
 glob TERMINAL_NAME = "Jac Terminal",
      CONFIG_SECTION = "jaclang-extension",
      ENV_STATE_KEY = "jacEnvPath",

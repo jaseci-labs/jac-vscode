@@ -1,3 +1,5 @@
+"""Finding jac and neojac on this machine: PATH, venvs, conda, uv and pipx tools, and dev builds."""
+
 import from "path" { join }
 import from "process" { env }
 import from "fs/promises" { readdir, readFile }

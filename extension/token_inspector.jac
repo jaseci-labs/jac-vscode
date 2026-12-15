@@ -1,3 +1,5 @@
+"""The Inspect Token Scopes command: each token of the open file and its scopes."""
+
 import from "vscode" { window, Uri }
 
 glob INSPECTABLE: dict[str, list[str]] = {

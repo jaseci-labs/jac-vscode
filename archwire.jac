@@ -1,5 +1,10 @@
 graph layers {
-    layer all { *; }
+    """The extension that runs in VS Code, and its webview."""
+    layer ext { extension.*; }
+    """The build script that turns the sources into a VSIX."""
+    layer build { scripts.*; }
+    """The unit and integration tests and their harness."""
+    layer checks { tests.*; }
 }
 
 graph spaces {
@@ -113,6 +118,7 @@ graph import tests {
 }
 
 graph import {
+    edge Ext: ext --> checks;
     extension.visual_debugger ++> tests.integration.suite { graph_expression, decode_graph_result }
     extension.platform ++> tests.integration.suite { which }
     extension.debugger ++> tests.unit.debugger_spec {

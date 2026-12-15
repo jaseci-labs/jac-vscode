@@ -1,3 +1,5 @@
+"""Activation: wires the environment, language server, commands and debugger together."""
+
 import from "vscode" { workspace }
 
 glob HIGHLIGHT_ONLY_KEY: str = CONFIG_SECTION + ".syntaxHighlightingOnly";

@@ -1,3 +1,5 @@
+"""Parsing and comparing jac and neojac version strings."""
+
 glob ANSI_RE: any = new(RegExp, "\\u001b\\[[0-9;]*m", "g"),
      BANNER_RE: any = new(RegExp, "Version:\\s*v?([0-9]+(?:\\.[0-9]+)+[0-9A-Za-z.+\\-]*)"),
      LINE_RE: any = new(

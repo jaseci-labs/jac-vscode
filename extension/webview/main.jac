@@ -1,3 +1,5 @@
+"""The visual debugger webview's entry: connects the graph view to the extension."""
+
 with entry {
     fg: any = getComputedStyle(document.body).getPropertyValue("--vscode-editor-foreground")
         or "#ccc";

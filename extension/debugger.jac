@@ -1,3 +1,5 @@
+"""Debugging a Jac file with debugpy: finding jac's Python, the launch config and the jacdebug provider."""
+
 import from "vscode" { window, workspace, debug, commands, extensions }
 import from "path" { delimiter }
 import from js { js_global }

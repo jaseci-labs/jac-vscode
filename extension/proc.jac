@@ -1,3 +1,5 @@
+"""Running a program to completion and collecting its output."""
+
 import from "child_process" { execFile }
 import from "process" { env }
 import from js { js_global }

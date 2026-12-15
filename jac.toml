@@ -3,8 +3,12 @@ name = "jaclang-extension"
 version = "2026.12.2"
 description = "Jac is a programming language for the era of AI and Cloud that super-sets Python. This extension provides syntax highlighting , completion, formatting, and linting for Jac."
 license = "MIT"
-# jac (not neojac) samples kept for the grammar
-exclude = ["examples/*"]
+# Not neojac source: the jac samples kept for the grammar, build output and the test workspace
+exclude = ["examples/*", "build/*", "out/*", "tests/fixtures/*"]
+
+# `neojac fmt .` leaves the jac samples and the test workspace alone: messy.jac must stay messy
+[fmt]
+exclude = ["examples/*", "tests/fixtures/*"]
 
 # Editor behaviour per language (comments, brackets, auto-closing); the build writes each one
 # to language-configuration[.<id>].json, the files the manifest's `configuration` entries point at.

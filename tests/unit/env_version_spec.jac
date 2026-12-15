@@ -1,3 +1,5 @@
+"""Tests of reading and caching the versions of jac and neojac binaries."""
+
 import from js { js_delete }
 import from "fs" { mkdirSync, utimesSync, readFileSync, writeFileSync }
 import from "path" { join }

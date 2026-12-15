@@ -1,3 +1,5 @@
+"""A small test runner for the unit and integration suites."""
+
 import from js { js_global }
 
 obj TestCase {

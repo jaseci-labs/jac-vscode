@@ -1,3 +1,5 @@
+"""Tokenizing text with the extension's TextMate grammars."""
+
 import from "fs/promises" { readFile }
 import from "vscode-textmate" { Registry, INITIAL }
 import from "vscode-oniguruma" { loadWASM, createOnigScanner, createOnigString }

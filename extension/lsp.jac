@@ -1,3 +1,5 @@
+"""The language client: starting, stopping and restarting `jac lsp` or `neojac lsp`."""
+
 import from "vscode" { window, commands }
 import from "vscode-languageclient/node.js" { LanguageClient }
 

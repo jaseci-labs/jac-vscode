@@ -1,3 +1,5 @@
+"""Tests of the tokenizer: positions, CRLF and both grammars loading."""
+
 import from "path" { resolve }
 
 glob JAC_GRAMMAR: str = resolve("syntaxes", "jac.tmLanguage.json"),

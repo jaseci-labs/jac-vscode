@@ -1,3 +1,5 @@
+"""Tests of finding jac and neojac environments on disk."""
+
 import from "fs" { symlinkSync, mkdirSync }
 import from "path" { join, delimiter }
 import from "process" { env }

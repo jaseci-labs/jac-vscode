@@ -1,3 +1,5 @@
+"""Settings access and the workarounds for neojac's JavaScript interop (docs/BUGS.md, section 3)."""
+
 import from "vscode" { workspace, ConfigurationTarget }
 import from js { js_global }
 def get_setting(key: str, fallback: any = None) -> any;

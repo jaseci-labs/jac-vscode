@@ -1,3 +1,5 @@
+"""Tests of the visual debugger's graph requests and the drawing they lead to."""
+
 import from "node:buffer" { Buffer }
 
 def register(suite: Suite);
