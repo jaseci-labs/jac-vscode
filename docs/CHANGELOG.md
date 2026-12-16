@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Install neojac in one click (`Jac: Install neojac`, and a button in the Architecture and App panels and the no-environment notice): it fetches the latest release, checks its checksum, puts it at `~/.local/bin/neojac` as neojac's installer does, and switches the extension to it. On Windows it links to neojac's setup program.
+
 - App panel for neojac projects (`Jac: Show App`): run an app, open its page inside VS Code, call each of its endpoints from a form and read the reply, and read or copy its OpenAPI document.
 
 - Architecture view for neojac projects (`Jac: Show Architecture`): the layers and modules of `archwire.jac` as a diagram, with the modules that changed marked, a module's changes one click away in the diff editor, and an outline on a module that was just saved.

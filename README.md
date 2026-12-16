@@ -25,6 +25,8 @@ curl -fsSL https://raw.githubusercontent.com/jaseci-labs/jaseci/main/scripts/ins
 curl -fsSL https://github.com/jaseci-labs/neojac/releases/latest/download/install.sh | bash
 ```
 
+Or skip this step: when no Jac is found, the extension offers **Install neojac**, which downloads and installs it for you. **Jac: Install neojac** does the same at any time.
+
 **2. Open a `.jac` file.** The extension finds your Jac and shows its version in the status bar. That's it.
 
 ## Features
@@ -78,6 +80,8 @@ In a neojac project, run **Jac: Show Architecture**. It draws the layers and mod
 ### Run a neojac app and try its calls
 
 In a neojac project, run **Jac: Show App**. **Run** starts the app on a free port, **Open page** shows its page inside VS Code, and every call the app serves gets a form and a **Call** button, with the reply shown under it, much like FastAPI's docs page. Calls that need a signed-in user take a session token. The OpenAPI tab shows the document the build wrote, ready to copy. Closing the panel stops the app.
+
+Both panels need neojac. Without it, they offer an **Install neojac** button; the extension switches to neojac once it is in place.
 
 ### Lintfix
 
