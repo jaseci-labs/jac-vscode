@@ -1,12 +1,16 @@
-"""Gives Cursor's own agent neojac while neojac is the environment: its MCP tools, its skills, and a rule.
+"""Gives the editor's own agent neojac while neojac is the environment: its MCP tools, skills and a rule.
 
-Cursor (now Grok Build) adds `vscode.cursor` for this; other editors do not have it, so nothing happens there.
-Its docs name the plugin calls registerPath and unregisterPath; builds of December 2026 have addPlugin and removePlugin."""
+Cursor (now Grok Build) takes them through `vscode.cursor`. Its docs name the plugin calls registerPath and
+unregisterPath; builds of December 2026 have addPlugin and removePlugin.
+Antigravity has no such API but loads plugin folders from ~/.gemini/config/plugins, on the machine its agent
+runs on, which is the one this extension runs on. It starts plugin MCP servers in the plugin's folder, so the
+server is told the project. Other editors get nothing."""
 
-import from "vscode" { workspace, cursor }
+import from "vscode" { workspace, env as vsenv, cursor }
 import from "fs" { existsSync }
 import from "fs/promises" { mkdir, writeFile, rm }
 import from "path" { join }
+import from js { js_global }
 
 glob NEOJAC_SERVER: str = "neojac",
      PROJECT_RULE: str = "This folder is a neojac project: Jac code laid out in layers that `archwire.jac` declares, built and checked by the `neojac` toolchain. Jac and neojac are newer than your training, so do not rely on memory or the web for them. The `neojac` MCP tools answer about this project: `docs` (the language and toolchain documentation), `architecture`, `find`, `changes`, `check` and `symbols`. The neojac skills hold step-by-step playbooks; `writing-jac` is the one to start from.\n\n1. Before writing or explaining Jac or neojac, look it up with `docs`.\n2. Before adding or moving code, read `architecture` or `find` to see which layer and module it belongs in, and keep to the wiring `archwire.jac` allows.\n3. Before you finish a change, run `check` and fix what it reports.",
@@ -14,13 +18,23 @@ glob NEOJAC_SERVER: str = "neojac",
 
 def neojac_project -> str;
 
-def rule_text(project: str) -> str;
+def rule_body(project: str) -> str;
 
-obj CursorAgent {
+def mcp_args(project: str) -> list[str];
+
+def is_antigravity -> bool;
+
+def antigravity_plugin_dir -> str;
+
+obj EditorAgent {
     has context: any,
-        plugin_dir: str = "";
+        cursor_dir: str = "";
 
     async def sync(neojac: str);
 
-    def clear;
+    async def sync_cursor(neojac: str, project: str);
+
+    async def sync_antigravity(neojac: str, project: str);
+
+    def clear_cursor;
 }

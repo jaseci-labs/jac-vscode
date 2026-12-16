@@ -4,7 +4,7 @@ impl JacExtension.postinit {
         on_change=lambda (changed: bool) -> any { return self.on_env_change(changed); },
     );
     self.lsp = LspManager(env_manager=self.env_manager);
-    self.cursor_agent = CursorAgent(context=self.context);
+    self.editor_agent = EditorAgent(context=self.context);
 }
 
 impl JacExtension.activate -> any {
@@ -97,7 +97,7 @@ impl JacExtension.install_neojac {
 impl JacExtension.sync_agent {
     path = self.env_manager.get_jac_path();
     try {
-        await self.cursor_agent.sync(path if path and is_neojac(path) else "");
+        await self.editor_agent.sync(path if path and is_neojac(path) else "");
     } except Exception as e {
         self.lsp.channel().appendLine(f"Could not give the editor's agent neojac: {e}");
     }
@@ -110,7 +110,7 @@ impl activate(context: any) -> any {
 
 impl deactivate {
     if extension {
-        extension.cursor_agent.clear();
+        extension.editor_agent.clear_cursor();
         await extension.lsp.stop();
         extension = None;
     }

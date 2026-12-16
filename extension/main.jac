@@ -11,7 +11,7 @@ obj JacExtension {
         visual_debugger: any = None,
         architecture: any = None,
         app: any = None,
-        cursor_agent: any = None,
+        editor_agent: any = None,
         ready: any = None;
 
     def postinit;
