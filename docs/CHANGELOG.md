@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2026.12.17
+
+Two panels for neojac projects, Architecture and App, and neojac installed in one click.
 
 - Install neojac in one click (`Jac: Install neojac`, and a button in the Architecture and App panels and the no-environment notice): it fetches the latest release, checks its checksum, puts it at `~/.local/bin/neojac` as neojac's installer does, and switches the extension to it. On Windows it links to neojac's setup program.
 
