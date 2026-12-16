@@ -92,6 +92,14 @@ impl run {
         "neojac: picker, language server, lintfix, run and dev by app, debug refusal",
         lambda -> any { return check_neojac(api); },
     );
+    suite.add_case(
+        "architecture view draws a neojac project from its archwire.jac",
+        lambda -> any { return check_architecture(api); },
+    );
+    suite.add_case(
+        "app panel reads a neojac project's apps and stops the app it ran when closed",
+        lambda -> any { return check_app(api); },
+    );
 
     failures = await suite.run_all();
     if failures {
@@ -667,4 +675,53 @@ impl lsp_state(doc: any) -> str {
     diags = len(languages.getDiagnostics(doc.uri));
     return f"client state {state}, running {lsp.is_running()}, language {doc.languageId}, closed "
         f"{doc.isClosed}, {diags} diagnostics";
+}
+
+impl check_architecture(api: any) {
+    if not await which("neojac") {
+        print("      (skipped: neojac is not on PATH)");
+        return;
+    }
+    await open_doc(join("neoproj", "main.jac"));
+    await commands.executeCommand("jaclang-extension.showArchitecture");
+    view = api.getArchitectureView();
+    drawn = await wait_for(lambda -> any { return view.review != None; }, 30000);
+    expect(drawn, "the architecture was not read");
+    expect(view.project.endswith("neoproj"), f"project: {view.project}");
+    names = [p["name"] for g in view.review["groups"] for p in g["parts"]];
+    expect("main" in names, f"main is not in the diagram: {names}");
+    opened = False;
+    for group in window.tabGroups.all {
+        for tab in group.tabs {
+            opened = opened or tab.label == "Jac Architecture";
+        }
+    }
+    expect(opened, "Jac Architecture tab did not open");
+    view.panel.dispose();
+    expect_eq(len(view.watchers), 0, "watchers left after the panel closed");
+}
+
+impl check_app(api: any) {
+    if not await which("neojac") {
+        print("      (skipped: neojac is not on PATH)");
+        return;
+    }
+    await open_doc(join("neoproj", "main.jac"));
+    await commands.executeCommand("jaclang-extension.showApp");
+    view = api.getAppView();
+    read = await wait_for(lambda -> any { return len(view.apps) > 0; }, 30000);
+    expect(read, "the apps were not read");
+    expect_eq(view.app, "hello");
+    opened = False;
+    for group in window.tabGroups.all {
+        for tab in group.tabs {
+            opened = opened or tab.label == "Jac App";
+        }
+    }
+    expect(opened, "Jac App tab did not open");
+    await view.run();
+    expect(view.child != None, "the app did not start");
+    view.panel.dispose();
+    stopped = await wait_for(lambda -> any { return view.child == None; }, 30000);
+    expect(stopped, "the app kept running after the panel closed");
 }

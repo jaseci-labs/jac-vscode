@@ -12,6 +12,15 @@ impl JacExtension.activate -> any {
     self.visual_debugger = VisualDebugger(context=self.context);
     self.visual_debugger.register();
     register_debug_provider(self.context, self.env_manager);
+    self.architecture = ArchitectureView(context=self.context, env_manager=self.env_manager);
+    self.architecture.register();
+    self.app = AppView(context=self.context, architecture=self.architecture);
+    self.app.register();
+    subs.append(
+        commands.registerCommand(
+            CMD_INSTALL_NEOJAC, lambda -> any { return start_task(self.install_neojac()); }
+        ),
+    );
     subs.append(
         workspace.onDidChangeConfiguration(
             lambda (e: any) { start_task(self.on_config_change(e)); }
@@ -25,6 +34,8 @@ impl JacExtension.activate -> any {
         "getEnvManager": lambda -> any { return self.env_manager; },
         "getLspManager": lambda -> any { return self.lsp; },
         "getVisualDebugger": lambda -> any { return self.visual_debugger; },
+        "getArchitectureView": lambda -> any { return self.architecture; },
+        "getAppView": lambda -> any { return self.app; },
         "ready": self.ready,
     });
 }
@@ -66,6 +77,16 @@ impl JacExtension.on_config_change(e: any) {
         self.ready = start_task(self.start_language_features());
         await self.ready;
     }
+}
+
+impl JacExtension.install_neojac {
+    path = await install_neojac();
+    if not path {
+        return;
+    }
+    await self.env_manager.select_environment(path);
+    await self.architecture.refresh();
+    await self.app.refresh();
 }
 
 impl activate(context: any) -> any {

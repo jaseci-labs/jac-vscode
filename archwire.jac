@@ -10,6 +10,8 @@ graph layers {
 graph spaces {
     space ext: node { entry extension.main; }
     space web: browser { entry extension.webview.main; }
+    space archweb: browser { entry extension.webview.arch_main; }
+    space appweb: browser { entry extension.webview.app_main; }
     space unit: node { entry tests.unit.run_unit; }
     space integration: node { entry tests.integration.run_integration; }
     space suite: node { entry tests.integration.suite; }
@@ -33,6 +35,37 @@ graph import extension {
         CMD_INSPECT_SCOPES,
         CMD_LINTFIX_FORMAT,
     }
+    constants ++> architecture { CMD_SHOW_ARCHITECTURE, CMD_INSTALL_NEOJAC }
+    host ++> architecture { start_task, to_js }
+    proc ++> architecture { run_file }
+    platform ++> architecture { which, neojac_exe_name }
+    env_version ++> architecture { is_neojac }
+    visual_debugger ++> architecture { fill_template }
+    arch_model ++> architecture {
+        to_architecture,
+        build_review,
+        module_paths,
+        module_file_of,
+        MODULE_PREFIX,
+    }
+    arch_layout ++> architecture { layout_diagram, render_svg, build_tips }
+    architecture ++> main { ArchitectureView }
+    constants ++> app_view { CMD_SHOW_APP, CMD_INSTALL_NEOJAC }
+    host ++> app_view { start_task, to_js }
+    proc ++> app_view { run_file }
+    visual_debugger ++> app_view { fill_template }
+    app_model ++> app_view {
+        apps_of,
+        http_calls,
+        call_body,
+        listen_variable,
+        listening_url,
+        pretty_json,
+        render_calls,
+        SIGN_IN,
+    }
+    arch_layout ++> app_model { escape_xml }
+    app_view ++> main { AppView }
     host ++> commands { get_setting, update_setting, setting_target }
     env_version ++> commands { is_neojac }
     runner ++> commands { run_in_terminal, serve_args, active_jac_file, run_neojac }
@@ -70,6 +103,7 @@ graph import extension {
         ENV_HISTORY_KEY,
         ENV_HISTORY_MAX,
         INSTALL_URL,
+        CMD_INSTALL_NEOJAC,
     }
     platform ++> env_manager {
         jac_exe_name,
@@ -86,7 +120,11 @@ graph import extension {
     versions ++> env_manager { compare_versions }
     host ++> env_manager { start_task, to_js }
     constants ++> lsp { LSP_ID, LSP_NAME, CMD_SELECT_ENV }
-    constants ++> main { CONFIG_SECTION }
+    constants ++> main { CONFIG_SECTION, CMD_INSTALL_NEOJAC }
+    platform ++> neojac_install { is_windows, home_dir }
+    proc ++> neojac_install { run_file }
+    host ++> neojac_install { start_task }
+    neojac_install ++> main { install_neojac }
     host ++> main { get_setting, start_task, to_js }
     env_manager ++> main { EnvManager }
     env_detect ++> main { validate_jac_executable }
@@ -101,10 +139,15 @@ graph import extension {
 
 graph import extension.webview {
     graph_view ++> main { GraphView }
+    arch_view ++> arch_main { ArchView }
+    app_page ++> app_main { AppPage }
 }
 
 graph import tests {
     harness ++> integration.suite { Suite, expect, expect_eq, wait_for, sleep, jsobj }
+    harness ++> unit.architecture_spec { Suite, expect, expect_eq }
+    harness ++> unit.app_spec { Suite, expect, expect_eq }
+    harness ++> unit.neojac_install_spec { Suite, expect_eq }
     harness ++> unit.debugger_spec { Suite, expect, expect_eq }
     harness ++> unit.env_detect_spec { Suite, expect, expect_eq }
     harness ++> unit.env_manager_spec { Suite, expect, expect_eq, jsobj }
@@ -126,6 +169,30 @@ graph import {
         BUILTIN_MODULES,
     }
     extension.platform ++> tests.integration.suite { which }
+    extension.arch_model ++> tests.unit.architecture_spec {
+        to_architecture,
+        build_review,
+        providers_first,
+        lines_of,
+        change_of,
+        module_paths,
+        module_file_of,
+    }
+    extension.arch_layout ++> tests.unit.architecture_spec {
+        layout_diagram,
+        render_svg,
+        build_tips,
+        escape_xml,
+        clip_text,
+    }
+    extension.app_model ++> tests.unit.app_spec {
+        apps_of,
+        http_calls,
+        call_body,
+        listen_variable,
+        listening_url,
+        render_calls,
+    }
     extension.debugger ++> tests.unit.debugger_spec {
         parse_probe,
         build_debug_config,
@@ -155,6 +222,7 @@ graph import {
         dev_build_root,
         version_from_rt_cache,
     }
+    extension.neojac_install ++> tests.unit.neojac_install_spec { release_asset }
     extension.platform ++> tests.unit.platform_spec {
         command_names,
         is_windows,
@@ -209,5 +277,8 @@ graph import tests.unit {
     platform_spec ++> run_unit { register as platform_tests }
     textmate_spec ++> run_unit { register as textmate_tests }
     grammar_spec ++> run_unit { register as grammar_tests }
+    architecture_spec ++> run_unit { register as architecture_tests }
+    app_spec ++> run_unit { register as app_tests }
+    neojac_install_spec ++> run_unit { register as neojac_install_tests }
     fs_helpers ++> run_unit { temp_dir }
 }

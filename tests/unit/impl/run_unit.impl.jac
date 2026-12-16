@@ -12,6 +12,9 @@ impl main {
         platform_tests,
         textmate_tests,
         grammar_tests,
+        architecture_tests,
+        app_tests,
+        neojac_install_tests,
     ] {
         register(suite);
     }
