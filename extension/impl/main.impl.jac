@@ -23,6 +23,9 @@ impl JacExtension.activate -> any {
         ),
     );
     subs.append(
+        workspace.onDidChangeWorkspaceFolders(lambda (e: any) { start_task(self.sync_agent()); })
+    );
+    subs.append(
         workspace.onDidChangeConfiguration(
             lambda (e: any) { start_task(self.on_config_change(e)); }
         ),
@@ -51,7 +54,7 @@ impl JacExtension.start_language_features -> bool {
         if not await validate_jac_executable(self.env_manager.get_jac_path()) {
             return False;
         }
-        await self.sync_agent();
+        start_task(self.sync_agent());
         return await self.lsp.start();
     } except Exception as e {
         self.lsp.channel().appendLine(f"Jac extension failed to start: {e}");
@@ -64,7 +67,7 @@ impl JacExtension.on_env_change(changed: bool) {
         return;
     }
     if changed {
-        await self.sync_agent();
+        start_task(self.sync_agent());
     }
     if changed or not self.lsp.is_running() {
         await self.lsp.restart();
@@ -110,7 +113,11 @@ impl activate(context: any) -> any {
 
 impl deactivate {
     if extension {
-        extension.editor_agent.clear_cursor();
+        try {
+            extension.editor_agent.clear_cursor();
+        } except Exception as e {
+            extension.lsp.channel().appendLine(f"Could not take neojac back from the editor's agent: {e}");
+        }
         await extension.lsp.stop();
         extension = None;
     }

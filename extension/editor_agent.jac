@@ -8,7 +8,8 @@ server is told the project. Other editors get nothing."""
 
 import from "vscode" { workspace, env as vsenv, cursor }
 import from "fs" { existsSync }
-import from "fs/promises" { mkdir, writeFile, rm }
+import from "fs/promises" { mkdir, writeFile, rm, rename }
+import from "process" { pid }
 import from "path" { join }
 import from js { js_global }
 
@@ -26,11 +27,21 @@ def is_antigravity -> bool;
 
 def antigravity_plugin_dir -> str;
 
+async def build_folder(neojac: str, dir: str, rule_file: str, rule: str);
+
+def js_has(target: any, name: str) -> bool;
+
+def cursor_add_plugin(dir: str);
+
+def cursor_remove_plugin(dir: str);
+
 obj EditorAgent {
     has context: any,
-        cursor_dir: str = "";
+        wrote_antigravity: bool = False;
 
     async def sync(neojac: str);
+
+    def cursor_dir -> str;
 
     async def sync_cursor(neojac: str, project: str);
 
