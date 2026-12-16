@@ -146,6 +146,10 @@ obj AppView {
 
     async def open;
 
+    def attach(panel: any);
+
+    async def restore(panel: any);
+
     def render_html -> str;
 
     def post(message: dict[str, any]);

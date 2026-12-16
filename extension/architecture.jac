@@ -182,6 +182,10 @@ obj ArchitectureView {
 
     async def open;
 
+    def attach(panel: any);
+
+    async def restore(panel: any);
+
     def render_html -> str;
 
     def find_project -> str;
