@@ -40,6 +40,9 @@ impl ArchView.listen {
     self.el("refresh").addEventListener(
         "click", lambda (e: any) { self.send({"command": "refresh"}); }
     );
+    self.el("status-action").addEventListener(
+        "click", lambda (e: any) { self.send({"command": "install"}); }
+    );
     scope = self.el("scope");
     scope.addEventListener(
         "change", lambda (e: any) { self.send({"command": "scope", "value": scope.value}); }
@@ -80,6 +83,9 @@ impl ArchView.show_status(msg: any) {
     detail = self.el("status-detail");
     detail.textContent = msg.detail or "";
     detail.hidden = not msg.detail;
+    action = self.el("status-action");
+    action.textContent = msg.action or "";
+    action.hidden = not msg.action;
     self.el("summary").textContent = "";
 }
 

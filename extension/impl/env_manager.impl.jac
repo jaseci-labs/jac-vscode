@@ -175,12 +175,15 @@ impl EnvManager.auto_select {
 
 impl EnvManager.offer_install {
     window.showInformationMessage(
-        "No Jac environment found. Install Jac to enable IntelliSense.",
+        "No Jac environment found. Install neojac or Jac to enable IntelliSense.",
+        "Install neojac",
         "Install Jac",
         "Select Manually",
     ).then(
         lambda (action: any) {
-            if action == "Install Jac" {
+            if action == "Install neojac" {
+                commands.executeCommand(CMD_INSTALL_NEOJAC);
+            } elif action == "Install Jac" {
                 vsenv.openExternal(Uri.parse(INSTALL_URL));
             } elif action == "Select Manually" {
                 start_task(self.prompt_environment_selection());

@@ -52,8 +52,14 @@ impl AppView.post(message: dict[str, any]) {
     }
 }
 
-impl AppView.show_status(title: str, text: str, detail: str = "") {
-    self.post({"command": "status", "title": title, "text": text, "detail": detail});
+impl AppView.show_status(title: str, text: str, detail: str = "", action: str = "") {
+    self.post({
+        "command": "status",
+        "title": title,
+        "text": text,
+        "detail": detail,
+        "action": action,
+    });
 }
 
 impl AppView.refresh {
@@ -71,9 +77,11 @@ impl AppView.refresh {
     neojac = await self.architecture.neojac_path();
     if not neojac {
         self.show_status(
-            "neojac was not found",
-            "The App panel runs the neojac binary. Install it, or choose it with Jac: Select "
-            "Environment.",
+            "neojac is not installed",
+            "The App panel runs your app with neojac. Install it here, or choose one you have with "
+            "Jac: Select Environment.",
+            "",
+            "Install neojac",
         );
         return;
     }
@@ -256,6 +264,8 @@ impl AppView.on_view_message(message: any) {
     command = str(msg["command"]);
     if command == "ready" or command == "refresh" {
         start_task(self.refresh());
+    } elif command == "install" {
+        commands.executeCommand(CMD_INSTALL_NEOJAC);
     } elif command == "select" {
         self.app = str(msg["app"] or "");
         start_task(self.refresh());

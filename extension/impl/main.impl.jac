@@ -17,6 +17,11 @@ impl JacExtension.activate -> any {
     self.app = AppView(context=self.context, architecture=self.architecture);
     self.app.register();
     subs.append(
+        commands.registerCommand(
+            CMD_INSTALL_NEOJAC, lambda -> any { return start_task(self.install_neojac()); }
+        ),
+    );
+    subs.append(
         workspace.onDidChangeConfiguration(
             lambda (e: any) { start_task(self.on_config_change(e)); }
         ),
@@ -72,6 +77,16 @@ impl JacExtension.on_config_change(e: any) {
         self.ready = start_task(self.start_language_features());
         await self.ready;
     }
+}
+
+impl JacExtension.install_neojac {
+    path = await install_neojac();
+    if not path {
+        return;
+    }
+    await self.env_manager.select_environment(path);
+    await self.architecture.refresh();
+    await self.app.refresh();
 }
 
 impl activate(context: any) -> any {

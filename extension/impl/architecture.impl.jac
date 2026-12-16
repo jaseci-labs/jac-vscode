@@ -122,8 +122,14 @@ impl ArchitectureView.post(message: dict[str, any]) {
     }
 }
 
-impl ArchitectureView.show_status(title: str, text: str, detail: str = "") {
-    self.post({"command": "status", "title": title, "text": text, "detail": detail});
+impl ArchitectureView.show_status(title: str, text: str, detail: str = "", action: str = "") {
+    self.post({
+        "command": "status",
+        "title": title,
+        "text": text,
+        "detail": detail,
+        "action": action,
+    });
 }
 
 impl ArchitectureView.watch {
@@ -193,9 +199,11 @@ impl ArchitectureView.refresh {
         neojac = await self.neojac_path();
         if not neojac {
             self.show_status(
-                "neojac was not found",
-                "The architecture is drawn by the neojac binary. Install it, or choose it with "
+                "neojac is not installed",
+                "The architecture is drawn by neojac. Install it here, or choose one you have with "
                 "Jac: Select Environment.",
+                "",
+                "Install neojac",
             );
             return;
         }
@@ -292,6 +300,8 @@ impl ArchitectureView.on_view_message(message: any) {
     command = str(msg["command"]);
     if command == "ready" or command == "refresh" {
         start_task(self.refresh());
+    } elif command == "install" {
+        commands.executeCommand(CMD_INSTALL_NEOJAC);
     } elif command == "scope" {
         self.scope = "head" if msg["value"] == "head" else "branch";
         start_task(self.refresh());

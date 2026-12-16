@@ -35,7 +35,7 @@ graph import extension {
         CMD_INSPECT_SCOPES,
         CMD_LINTFIX_FORMAT,
     }
-    constants ++> architecture { CMD_SHOW_ARCHITECTURE }
+    constants ++> architecture { CMD_SHOW_ARCHITECTURE, CMD_INSTALL_NEOJAC }
     host ++> architecture { start_task, to_js }
     proc ++> architecture { run_file }
     platform ++> architecture { which, neojac_exe_name }
@@ -50,7 +50,7 @@ graph import extension {
     }
     arch_layout ++> architecture { layout_diagram, render_svg, build_tips }
     architecture ++> main { ArchitectureView }
-    constants ++> app_view { CMD_SHOW_APP }
+    constants ++> app_view { CMD_SHOW_APP, CMD_INSTALL_NEOJAC }
     host ++> app_view { start_task, to_js }
     proc ++> app_view { run_file }
     visual_debugger ++> app_view { fill_template }
@@ -103,6 +103,7 @@ graph import extension {
         ENV_HISTORY_KEY,
         ENV_HISTORY_MAX,
         INSTALL_URL,
+        CMD_INSTALL_NEOJAC,
     }
     platform ++> env_manager {
         jac_exe_name,
@@ -119,7 +120,11 @@ graph import extension {
     versions ++> env_manager { compare_versions }
     host ++> env_manager { start_task, to_js }
     constants ++> lsp { LSP_ID, LSP_NAME, CMD_SELECT_ENV }
-    constants ++> main { CONFIG_SECTION }
+    constants ++> main { CONFIG_SECTION, CMD_INSTALL_NEOJAC }
+    platform ++> neojac_install { is_windows, home_dir }
+    proc ++> neojac_install { run_file }
+    host ++> neojac_install { start_task }
+    neojac_install ++> main { install_neojac }
     host ++> main { get_setting, start_task, to_js }
     env_manager ++> main { EnvManager }
     env_detect ++> main { validate_jac_executable }
@@ -142,6 +147,7 @@ graph import tests {
     harness ++> integration.suite { Suite, expect, expect_eq, wait_for, sleep, jsobj }
     harness ++> unit.architecture_spec { Suite, expect, expect_eq }
     harness ++> unit.app_spec { Suite, expect, expect_eq }
+    harness ++> unit.neojac_install_spec { Suite, expect_eq }
     harness ++> unit.debugger_spec { Suite, expect, expect_eq }
     harness ++> unit.env_detect_spec { Suite, expect, expect_eq }
     harness ++> unit.env_manager_spec { Suite, expect, expect_eq, jsobj }
@@ -216,6 +222,7 @@ graph import {
         dev_build_root,
         version_from_rt_cache,
     }
+    extension.neojac_install ++> tests.unit.neojac_install_spec { release_asset }
     extension.platform ++> tests.unit.platform_spec {
         command_names,
         is_windows,
@@ -272,5 +279,6 @@ graph import tests.unit {
     grammar_spec ++> run_unit { register as grammar_tests }
     architecture_spec ++> run_unit { register as architecture_tests }
     app_spec ++> run_unit { register as app_tests }
+    neojac_install_spec ++> run_unit { register as neojac_install_tests }
     fs_helpers ++> run_unit { temp_dir }
 }

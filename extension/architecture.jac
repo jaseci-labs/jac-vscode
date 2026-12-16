@@ -72,6 +72,11 @@ glob ARCH_PAGE: str = """<!DOCTYPE html>
       }
       #status h2 { font-size: 15px; font-weight: 600; }
       #status p { color: var(--muted); max-width: 44em; }
+      #status-action {
+        margin-top: 6px; padding: 5px 14px; border: none; border-radius: 4px;
+        background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff);
+      }
+      #status-action:hover { background: var(--vscode-button-hoverBackground, #1177bb); }
       #status pre {
         text-align: left; max-width: 100%; max-height: 60%; overflow: auto; padding: 10px 12px;
         border: 1px solid var(--line); border-radius: 6px; background: var(--card);
@@ -146,7 +151,7 @@ glob ARCH_PAGE: str = """<!DOCTYPE html>
         <button id="zoom-in" title="Zoom in">+</button>
       </div>
       <div id="tip"></div>
-      <div id="status"><h2 id="status-title">Reading the architecture…</h2><p id="status-text"></p><pre id="status-detail" hidden></pre></div>
+      <div id="status"><h2 id="status-title">Reading the architecture…</h2><p id="status-text"></p><pre id="status-detail" hidden></pre><button id="status-action" hidden></button></div>
     </div>
     <script nonce="{{nonce}}" src="{{viewUri}}"></script>
   </body>
@@ -185,7 +190,7 @@ obj ArchitectureView {
 
     def post(message: dict[str, any]);
 
-    def show_status(title: str, text: str, detail: str = "");
+    def show_status(title: str, text: str, detail: str = "", action: str = "");
 
     def watch;
 

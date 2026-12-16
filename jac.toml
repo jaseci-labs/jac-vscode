@@ -85,6 +85,10 @@ title = "Jac: Show App"
 icon = "$(play-circle)"
 
 [[vscode.contributes.commands]]
+command = "jaclang-extension.installNeojac"
+title = "Jac: Install neojac"
+
+[[vscode.contributes.commands]]
 command = "jaclang-extension.selectEnv"
 title = "Jac: Select Environment"
 

@@ -9,6 +9,8 @@ impl AppPage.listen {
             button: any = e.target.closest("button[id]");
             if button and button.id in ["refresh", "run", "stop", "output", "open", "copy"] {
                 self.send({"command": button.id});
+            } elif button and button.id == "status-action" {
+                self.send({"command": "install"});
             }
         },
     );
@@ -101,6 +103,9 @@ impl AppPage.show_status(msg: any) {
     detail = self.el("status-detail");
     detail.textContent = msg["detail"] or "";
     detail.hidden = not msg["detail"];
+    action = self.el("status-action");
+    action.textContent = msg["action"] or "";
+    action.hidden = not msg["action"];
 }
 
 impl AppPage.show_view(view: str) {

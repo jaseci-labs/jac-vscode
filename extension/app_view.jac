@@ -89,6 +89,11 @@ glob APP_PAGE: str = """<!DOCTYPE html>
       #status { display: none; flex-direction: column; gap: 8px; align-items: center; justify-content: center; text-align: center; padding: 24px; flex: 1; }
       #status h2 { font-size: 15px; font-weight: 600; }
       #status p { color: var(--muted); max-width: 44em; }
+      #status-action {
+        margin-top: 6px; padding: 5px 14px; border: none; border-radius: 4px;
+        background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff);
+      }
+      #status-action:hover { background: var(--vscode-button-hoverBackground, #1177bb); }
       #status pre { text-align: left; max-width: 100%; max-height: 60%; }
     </style>
   </head>
@@ -116,7 +121,7 @@ glob APP_PAGE: str = """<!DOCTYPE html>
       </div>
     </div>
     <div id="body"><div id="calls"></div><div id="openapi" hidden><pre></pre></div></div>
-    <div id="status"><h2 id="status-title">Reading the project…</h2><p id="status-text"></p><pre id="status-detail" hidden></pre></div>
+    <div id="status"><h2 id="status-title">Reading the project…</h2><p id="status-text"></p><pre id="status-detail" hidden></pre><button id="status-action" hidden></button></div>
     <script nonce="{{nonce}}" src="{{viewUri}}"></script>
   </body>
 </html>
@@ -145,7 +150,7 @@ obj AppView {
 
     def post(message: dict[str, any]);
 
-    def show_status(title: str, text: str, detail: str = "");
+    def show_status(title: str, text: str, detail: str = "", action: str = "");
 
     async def refresh;
 

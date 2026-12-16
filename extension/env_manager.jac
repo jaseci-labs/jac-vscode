@@ -1,6 +1,14 @@
 """The Jac environment in use: choosing one, the picker, remembering it, and the status bar."""
 
-import from "vscode" { window, workspace, env as vsenv, Uri, StatusBarAlignment, QuickPickItemKind }
+import from "vscode" {
+    window,
+    workspace,
+    commands,
+    env as vsenv,
+    Uri,
+    StatusBarAlignment,
+    QuickPickItemKind,
+}
 import from "fs" { existsSync }
 import from "path" { join, dirname, basename, sep }
 
