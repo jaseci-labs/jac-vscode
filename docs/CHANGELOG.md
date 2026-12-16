@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2026.12.18
+
+Cursor and Antigravity agents get neojac, and the panels survive a window reload.
 
 - The Architecture and App panels come back when the window reloads, instead of leaving an empty space.
 
