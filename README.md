@@ -83,6 +83,10 @@ In a neojac project, run **Jac: Show App**. **Run** starts the app on a free por
 
 Both panels need neojac. Without it, they offer an **Install neojac** button; the extension switches to neojac once it is in place.
 
+### neojac for the agent in Cursor and Antigravity
+
+In Cursor and Antigravity, the extension also gives the editor's own agent neojac while neojac is the environment: neojac's MCP tools (its docs, and the project's architecture, files and checks), its skills, and a rule to use them. Nothing to set up. In Antigravity this is a plugin at `~/.gemini/config/plugins/neojac`, pointed at the open neojac project; with two open, the last one opened wins. Uninstalling the extension leaves that folder behind; delete it to remove it.
+
 ### Lintfix
 
 Right-click in a `.jac` file and choose **Lintfix Format** to fix lint issues and format the file in one step.
