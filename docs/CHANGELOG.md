@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Architecture and App panels come back when the window reloads, instead of leaving an empty space.
+
 - In Cursor and Antigravity, the editor's own agent gets neojac while neojac is the environment: its MCP tools, its skills and a rule to use them. Cursor takes them through its extension API; in Antigravity the extension writes a neojac plugin pointed at the open project.
 
 ## 2026.12.17

@@ -40,6 +40,16 @@ impl ArchitectureView.register {
         ),
     );
     subs.append(to_js({"dispose": lambda { self.unwatch(); }}));
+    subs.append(
+        window.registerWebviewPanelSerializer(
+            ARCH_VIEW_TYPE,
+            to_js({
+                "deserializeWebviewPanel": lambda (panel: any, state: any) -> any {
+                    return start_task(self.restore(panel));
+                },
+            }),
+        ),
+    );
 }
 
 impl ArchitectureView.open {
@@ -48,26 +58,42 @@ impl ArchitectureView.open {
         self.panel.reveal(ViewColumn.Beside, True);
     } else {
         out = Uri.joinPath(self.context.extensionUri, "out");
-        self.panel = window.createWebviewPanel(
-            ARCH_VIEW_TYPE,
-            "Jac Architecture",
-            {"viewColumn": ViewColumn.Beside, "preserveFocus": True},
-            {"enableScripts": True, "retainContextWhenHidden": True, "localResourceRoots": [out]},
+        self.attach(
+            window.createWebviewPanel(
+                ARCH_VIEW_TYPE,
+                "Jac Architecture",
+                {"viewColumn": ViewColumn.Beside, "preserveFocus": True},
+                {"enableScripts": True, "retainContextWhenHidden": True, "localResourceRoots": [out]},
+            ),
         );
-        self.panel.onDidDispose(
-            lambda {
-                self.panel = None;
-                self.unwatch();
-            },
-        );
-        self.panel.webview.onDidReceiveMessage(lambda (m: any) { self.on_view_message(m); });
-        self.panel.webview.html = self.render_html();
     }
     if project != self.project or not self.watchers {
         self.project = project;
         self.review = None;
         self.watch();
     }
+    await self.refresh();
+}
+
+impl ArchitectureView.attach(panel: any) {
+    self.panel = panel;
+    panel.onDidDispose(
+        lambda {
+            self.panel = None;
+            self.unwatch();
+        },
+    );
+    panel.webview.onDidReceiveMessage(lambda (m: any) { self.on_view_message(m); });
+    panel.webview.html = self.render_html();
+}
+
+impl ArchitectureView.restore(panel: any) {
+    out = Uri.joinPath(self.context.extensionUri, "out");
+    panel.webview.options = to_js({"enableScripts": True, "localResourceRoots": [out]});
+    self.attach(panel);
+    self.project = self.find_project();
+    self.review = None;
+    self.watch();
     await self.refresh();
 }
 

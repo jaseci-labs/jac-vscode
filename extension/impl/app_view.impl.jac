@@ -2,6 +2,16 @@ impl AppView.register {
     subs = self.context.subscriptions;
     subs.append(commands.registerCommand(CMD_SHOW_APP, lambda { start_task(self.open()); }));
     subs.append(to_js({"dispose": lambda { self.stop(); }}));
+    subs.append(
+        window.registerWebviewPanelSerializer(
+            APP_VIEW_TYPE,
+            to_js({
+                "deserializeWebviewPanel": lambda (panel: any, state: any) -> any {
+                    return start_task(self.restore(panel));
+                },
+            }),
+        ),
+    );
 }
 
 impl AppView.open {
@@ -10,26 +20,41 @@ impl AppView.open {
         self.panel.reveal(ViewColumn.Beside, True);
     } else {
         out = Uri.joinPath(self.context.extensionUri, "out");
-        self.panel = window.createWebviewPanel(
-            APP_VIEW_TYPE,
-            "Jac App",
-            {"viewColumn": ViewColumn.Beside, "preserveFocus": True},
-            {"enableScripts": True, "retainContextWhenHidden": True, "localResourceRoots": [out]},
+        self.attach(
+            window.createWebviewPanel(
+                APP_VIEW_TYPE,
+                "Jac App",
+                {"viewColumn": ViewColumn.Beside, "preserveFocus": True},
+                {"enableScripts": True, "retainContextWhenHidden": True, "localResourceRoots": [out]},
+            ),
         );
-        self.panel.onDidDispose(
-            lambda {
-                self.panel = None;
-                self.stop();
-            },
-        );
-        self.panel.webview.onDidReceiveMessage(lambda (m: any) { self.on_view_message(m); });
-        self.panel.webview.html = self.render_html();
     }
     if project != self.project {
         self.stop();
         self.project = project;
         self.app = "";
     }
+    await self.refresh();
+}
+
+impl AppView.attach(panel: any) {
+    self.panel = panel;
+    panel.onDidDispose(
+        lambda {
+            self.panel = None;
+            self.stop();
+        },
+    );
+    panel.webview.onDidReceiveMessage(lambda (m: any) { self.on_view_message(m); });
+    panel.webview.html = self.render_html();
+}
+
+impl AppView.restore(panel: any) {
+    out = Uri.joinPath(self.context.extensionUri, "out");
+    panel.webview.options = to_js({"enableScripts": True, "localResourceRoots": [out]});
+    self.attach(panel);
+    self.project = self.architecture.find_project();
+    self.app = "";
     await self.refresh();
 }
 

@@ -38,7 +38,7 @@ icon = "./assets/icon.png"
 homepage = "https://www.jac-lang.org/"
 categories = ["Programming Languages", "Debuggers", "Linters", "Formatters", "Snippets", "Data Science", "Machine Learning"]
 main = "./out/extension.js"
-activationEvents = ["onDebugResolve:jacdebug"]
+activationEvents = ["onDebugResolve:jacdebug", "onWebviewPanel:jacArchitecture", "onWebviewPanel:jacApp"]
 
 [vscode.repository]
 type = "git"
