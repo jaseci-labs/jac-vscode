@@ -125,6 +125,10 @@ graph import extension {
     proc ++> neojac_install { run_file }
     host ++> neojac_install { start_task }
     neojac_install ++> main { install_neojac }
+    host ++> cursor_agent { to_js }
+    proc ++> cursor_agent { run_file }
+    cursor_agent ++> main { CursorAgent }
+    env_version ++> main { is_neojac }
     host ++> main { get_setting, start_task, to_js }
     env_manager ++> main { EnvManager }
     env_detect ++> main { validate_jac_executable }

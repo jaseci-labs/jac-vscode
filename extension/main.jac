@@ -11,6 +11,7 @@ obj JacExtension {
         visual_debugger: any = None,
         architecture: any = None,
         app: any = None,
+        cursor_agent: any = None,
         ready: any = None;
 
     def postinit;
@@ -26,6 +27,8 @@ obj JacExtension {
     async def on_config_change(e: any);
 
     async def install_neojac;
+
+    async def sync_agent;
 }
 
 glob extension: any = None;

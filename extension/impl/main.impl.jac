@@ -4,6 +4,7 @@ impl JacExtension.postinit {
         on_change=lambda (changed: bool) -> any { return self.on_env_change(changed); },
     );
     self.lsp = LspManager(env_manager=self.env_manager);
+    self.cursor_agent = CursorAgent(context=self.context);
 }
 
 impl JacExtension.activate -> any {
@@ -50,6 +51,7 @@ impl JacExtension.start_language_features -> bool {
         if not await validate_jac_executable(self.env_manager.get_jac_path()) {
             return False;
         }
+        await self.sync_agent();
         return await self.lsp.start();
     } except Exception as e {
         self.lsp.channel().appendLine(f"Jac extension failed to start: {e}");
@@ -60,6 +62,9 @@ impl JacExtension.start_language_features -> bool {
 impl JacExtension.on_env_change(changed: bool) {
     if self.highlight_only() {
         return;
+    }
+    if changed {
+        await self.sync_agent();
     }
     if changed or not self.lsp.is_running() {
         await self.lsp.restart();
@@ -89,6 +94,15 @@ impl JacExtension.install_neojac {
     await self.app.refresh();
 }
 
+impl JacExtension.sync_agent {
+    path = self.env_manager.get_jac_path();
+    try {
+        await self.cursor_agent.sync(path if path and is_neojac(path) else "");
+    } except Exception as e {
+        self.lsp.channel().appendLine(f"Could not give the editor's agent neojac: {e}");
+    }
+}
+
 impl activate(context: any) -> any {
     extension = JacExtension(context=context);
     return extension.activate();
@@ -96,6 +110,7 @@ impl activate(context: any) -> any {
 
 impl deactivate {
     if extension {
+        extension.cursor_agent.clear();
         await extension.lsp.stop();
         extension = None;
     }
