@@ -1,4 +1,5 @@
-"""Activation: wires the environment, language server, commands and debugger together."""
+"""Activation: wires the environment, language server, commands and debugger
+together."""
 
 import from "vscode" { workspace, commands }
 

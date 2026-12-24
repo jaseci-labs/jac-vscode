@@ -1,4 +1,5 @@
-"""The App panel's page: the app's controls, each call's form and response, and the OpenAPI document."""
+"""The App panel's page: the app's controls, each call's form and response, and the
+OpenAPI document."""
 obj AppPage {
     has doc: any,
         send: any;

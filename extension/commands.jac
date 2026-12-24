@@ -1,4 +1,5 @@
-"""The extension's commands: run, serve, debug, restart the server, developer mode and Lintfix."""
+"""The extension's commands: run, serve, debug, restart the server, developer mode and
+Lintfix."""
 
 import from "vscode" {
     window,

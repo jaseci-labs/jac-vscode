@@ -1,10 +1,12 @@
-"""Gives the editor's own agent neojac while neojac is the environment: its MCP tools, skills and a rule.
+"""Gives the editor's own agent neojac while neojac is the environment: its MCP tools,
+skills and a rule.
 
-Cursor (now Grok Build) takes them through `vscode.cursor`. Its docs name the plugin calls registerPath and
-unregisterPath; builds of December 2026 have addPlugin and removePlugin.
-Antigravity has no such API but loads plugin folders from ~/.gemini/config/plugins, on the machine its agent
-runs on, which is the one this extension runs on. It starts plugin MCP servers in the plugin's folder, so the
-server is told the project. Other editors get nothing."""
+Cursor (now Grok Build) takes them through `vscode.cursor`. Its docs name the plugin
+calls registerPath and unregisterPath; builds of December 2026 have addPlugin and
+removePlugin. Antigravity has no such API but loads plugin folders from
+~/.gemini/config/plugins, on the machine its agent runs on, which is the one this
+extension runs on. It starts plugin MCP servers in the plugin's folder, so the server is
+told the project. Other editors get nothing."""
 
 import from "vscode" { workspace, env as vsenv, cursor }
 import from "fs" { existsSync }

@@ -1,10 +1,85 @@
 graph layers {
     """The extension that runs in VS Code, and its webview."""
-    layer ext { extension.*; }
-    """The build script that turns the sources into a VSIX."""
-    layer build { scripts.*; }
+    layer ext {
+        """What every other part stands on: names, VS Code, the system and processes."""
+        layer base {
+            extension.constants
+                | extension.host
+                | extension.platform
+                | extension.proc
+                | extension.versions;
+        }
+
+        """Finding, choosing and installing the jac or neojac the extension uses."""
+        layer envs {
+            extension.env_version
+                | extension.env_detect
+                | extension.env_manager
+                | extension.neojac_install
+                | extension.editor_agent;
+        }
+
+        """The panels: a program's graph, a project's architecture and its apps."""
+        layer panels {
+            extension.visual_debugger
+                | extension.arch_model
+                | extension.arch_layout
+                | extension.app_model
+                | extension.architecture
+                | extension.app_view;
+        }
+
+        """Running, debugging, the language server, token scopes and the commands."""
+        layer running {
+            extension.runner
+                | extension.debugger
+                | extension.lsp
+                | extension.textmate
+                | extension.token_inspector
+                | extension.commands;
+        }
+
+        """The pages the panels show, which run in a webview."""
+        layer pages { extension.webview.*; }
+
+        extension.main;
+    }
+
+    scripts.build;
+
     """The unit and integration tests and their harness."""
-    layer checks { tests.*; }
+    layer checks {
+        """What the suites are written with: a harness, file helpers, a vscode stub."""
+        layer support {
+            tests.harness | tests.unit.fs_helpers | tests.unit.vscode_stub;
+        }
+
+        """Unit tests of environments, versions, the platform, running and debugging."""
+        layer env_specs {
+            tests.unit.env_detect_spec
+                | tests.unit.env_manager_spec
+                | tests.unit.env_version_spec
+                | tests.unit.neojac_install_spec
+                | tests.unit.platform_spec
+                | tests.unit.versions_spec
+                | tests.unit.runner_spec
+                | tests.unit.debugger_spec;
+        }
+
+        """Unit tests of the panels and of the grammars."""
+        layer view_specs {
+            tests.unit.app_spec
+                | tests.unit.architecture_spec
+                | tests.unit.visual_debugger_spec
+                | tests.unit.grammar_spec
+                | tests.unit.textmate_spec;
+        }
+
+        """The tests that drive a real VS Code window."""
+        layer window { tests.integration.run_integration | tests.integration.suite; }
+
+        tests.unit.run_unit;
+    }
 }
 
 graph spaces {
@@ -167,7 +242,19 @@ graph import tests {
 }
 
 graph import {
+    """The tests read the extension, and the extension reads no test."""
     edge Ext: ext --> checks;
+    """Everything in the extension stands on the base, and so do the tests of it."""
+    edge Base: base
+        --> envs | panels | running | extension.main | checks | env_specs | view_specs | window;
+    edge Envs: envs --> panels | running | extension.main | env_specs;
+    edge Panels: panels --> extension.main | view_specs | window;
+    edge Running: running --> extension.main | env_specs | view_specs;
+    edge Pages: pages --> view_specs;
+    """The suites are written with the support, and run_unit gathers them."""
+    edge Support: support --> env_specs | view_specs | window | tests.unit.run_unit;
+    edge EnvSpecs: env_specs --> tests.unit.run_unit;
+    edge ViewSpecs: view_specs --> tests.unit.run_unit;
     extension.visual_debugger ++> tests.integration.suite {
         graph_expression,
         decode_graph_result,
