@@ -58,7 +58,7 @@
 			"patterns": [
 				{
 					"begin": "\\b(?<!\\.)(import|include)\\b(?:\\s+(type)\\b(?=\\s+[[:alpha:]_\"]))?",
-					"end": ";|}",
+					"end": ";|(?<=\\})",
 					"beginCaptures": {
 						"1": {
 							"name": "keyword.control.import.jac"
@@ -70,6 +70,12 @@
 					"patterns": [
 						{
 							"include": "#comments"
+						},
+						{
+							"include": "#string"
+						},
+						{
+							"include": "#import-block"
 						},
 						{
 							"name": "keyword.control.import.jac",
@@ -84,6 +90,69 @@
 							"match": "\\b(?<!:)([[:alpha:]_]\\w*)\\b"
 						}
 					]
+				}
+			]
+		},
+		"import-block": {
+			"comment": "the braces of an import: a list of names, or the declarations of a C library (import from c { def puts(s: str) -> i32; })",
+			"begin": "\\{",
+			"end": "\\}",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.section.block.begin.jac"
+				}
+			},
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.section.block.end.jac"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#comments"
+				},
+				{
+					"comment": "the body of a declaration in the block",
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{
+							"include": "$self"
+						}
+					]
+				},
+				{
+					"include": "#decorator"
+				},
+				{
+					"include": "#global"
+				},
+				{
+					"include": "#struct-union"
+				},
+				{
+					"include": "#type-alias"
+				},
+				{
+					"include": "#archetype"
+				},
+				{
+					"include": "#has"
+				},
+				{
+					"include": "#ability"
+				},
+				{
+					"name": "keyword.control.import.jac",
+					"match": "\\b(?<!\\.)as\\b"
+				},
+				{
+					"name": "punctuation.separator.jac",
+					"match": ",|:"
+				},
+				{
+					"name": "entity.name.namespace.jac",
+					"match": "\\b(?<!:)([[:alpha:]_]\\w*)\\b"
 				}
 			]
 		},
@@ -2972,7 +3041,7 @@
 		},
 		"builtin-types": {
 			"name": "support.type.jac",
-			"match": "(?x)(?<!\\.) \\b(str|int|float|list|tuple|set|dict|bool|bytes|any|type|i8|u8|i16|u16|i32|u32|i64|u64|i128|u128|f16|bf16|f32|f64|f8e4m3fn|f8e5m2|f4e2m1fn)\\b\n"
+			"match": "(?x)(?<!\\.) \\b(str|int|float|list|tuple|set|dict|bool|bytes|bytearray|any|type|ptr|i8|u8|i16|u16|i32|u32|i64|u64|i128|u128|f16|bf16|f32|f64|f8e4m3fn|f8e5m2|f4e2m1fn)\\b\n"
 		},
 		"magic-function-names": {
 			"comment": "these methods have magic interpretation by python and are generally called\nindirectly through syntactic constructs\n",

@@ -38,9 +38,9 @@ flowchart LR
 
 ## Testing
 
-394 tests: 372 unit tests in plain Node, and 22 integration tests that drive a real VS Code window.
+402 tests: 380 unit tests in plain Node, and 22 integration tests that drive a real VS Code window.
 
-- The unit tests include 284 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token. They came over from the TypeScript version's jest suites; add a case there when you change a grammar.
+- The unit tests include 290 grammar cases in `tests/fixtures/grammar_cases.json`, one per scope the grammars must give (or must not give) a token. They came over from the TypeScript version's jest suites; add a case there when you change a grammar.
 - The integration tests start the language server and ask it for hover, definitions, the outline and completions, run Lintfix on good and broken files, take the line Run sends to the terminal and run it, stop at a breakpoint and check that the graph panel draws. They do this for `jac`, and again for `neojac` when it is on PATH (skipped otherwise).
 
 ```sh
