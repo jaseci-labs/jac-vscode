@@ -1,4 +1,5 @@
-"""Builds the extension: compiles each space, bundles with esbuild, writes package.json and the VSIX."""
+"""Builds the extension: compiles each space, bundles with esbuild, writes package.json
+and the VSIX."""
 
 import json;
 import os;
