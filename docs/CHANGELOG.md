@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.24
+
+Syntax highlighting for imports of C libraries and for newer types and words.
+
+- An import that declares a C library (`import from c { def puts(s: str) -> i32; }`) is highlighted as declarations all the way through; its first line used to be colored as a list of module names.
+
+- A quoted import source, such as `"kernel32.dll"` or `"fs"`, is colored as a string.
+
+- More types are colored as types: `ptr`, `bytearray`, `isize`, `usize`, `complex`, `frozenset` and `object`, and `array`, `simd`, `const` and `held` where a bracket follows.
+
+- `lazy` imports, `do { }` blocks, `capture`, `for shared`, `asm` and `match :cpython` are colored as keywords.
+
 ## 2026.12.18
 
 Cursor and Antigravity agents get neojac, and the panels survive a window reload.
