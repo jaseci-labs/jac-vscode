@@ -1,4 +1,5 @@
-"""The visual debugger panel: the Jac graph of a paused debug session, drawn in a webview."""
+"""The visual debugger panel: the Jac graph of a paused debug session, drawn in a
+webview."""
 
 import from "vscode" { window, debug, commands, Uri, ViewColumn }
 import from "crypto" { randomBytes }

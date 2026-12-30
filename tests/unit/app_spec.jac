@@ -1,4 +1,5 @@
-"""Tests reading a neojac project's apps and calls, and building a call's request from its form."""
+"""Tests reading a neojac project's apps and calls, and building a call's request from
+its form."""
 glob SPACES: str = """{"boxes": [
   {"id": "app:helpdesk", "kind": "app", "name": "app helpdesk", "members": ["api", "site"]},
   {"id": "space:api", "kind": "space", "name": "api", "members": ["desk"]}

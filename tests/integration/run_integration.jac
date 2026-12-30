@@ -1,4 +1,5 @@
-"""Starts a real VS Code with the built extension and a copy of the fixture workspace."""
+"""Starts a real VS Code with the built extension and a copy of the fixture
+workspace."""
 
 import from "@vscode/test-electron" {
     runTests,

@@ -1,4 +1,5 @@
-"""The Jac environment in use: choosing one, the picker, remembering it, and the status bar."""
+"""The Jac environment in use: choosing one, the picker, remembering it, and the status
+bar."""
 
 import from "vscode" {
     window,

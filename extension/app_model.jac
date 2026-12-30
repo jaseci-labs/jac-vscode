@@ -1,4 +1,5 @@
-"""Reads a neojac project's apps and the calls a build lists, and turns a call's form into its request."""
+"""Reads a neojac project's apps and the calls a build lists, and turns a call's form
+into its request."""
 glob APP_PREFIX: str = "app:",
      SIGN_IN: str = "prot";
 

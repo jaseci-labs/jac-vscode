@@ -1,4 +1,5 @@
-"""The grammars' scopes, checked token by token against the cases in tests/fixtures/grammar_cases.json."""
+"""The grammars' scopes, checked token by token against the cases in
+tests/fixtures/grammar_cases.json."""
 
 import from "path" { resolve }
 import from "fs" { readFileSync }

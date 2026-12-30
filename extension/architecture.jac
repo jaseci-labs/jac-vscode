@@ -1,4 +1,5 @@
-"""The Jac Architecture panel: runs neojac on the project, follows its changes and talks to the webview."""
+"""The Jac Architecture panel: runs neojac on the project, follows its changes and talks
+to the webview."""
 import from "vscode" { window, workspace, commands, Uri, ViewColumn, RelativePattern, Range }
 import from "crypto" { randomBytes }
 import from "path" { join, dirname, relative, sep }

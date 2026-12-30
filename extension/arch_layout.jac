@@ -1,4 +1,5 @@
-"""Lays out the architecture diagram: rows of layer boxes, the arrows between them, and the SVG drawn from that."""
+"""Lays out the architecture diagram: rows of layer boxes, the arrows between them, and
+the SVG drawn from that."""
 glob MIN_WIDTH: int = 560,
      SIDE_LANE: int = 60,
      BOX_GAP: int = 24,

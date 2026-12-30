@@ -1,4 +1,5 @@
-"""The Jac App panel: runs a neojac project's app, calls its endpoints and shows its OpenAPI document."""
+"""The Jac App panel: runs a neojac project's app, calls its endpoints and shows its
+OpenAPI document."""
 import from "vscode" { window, commands, env as vsenv, Uri, ViewColumn }
 import from "crypto" { randomBytes }
 import from "path" { join }

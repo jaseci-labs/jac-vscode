@@ -1,7 +1,7 @@
 """Installing neojac where it is missing, the way its own install.sh does.
 
-The release's one file, checked against its checksum, goes to ~/.local/bin/neojac (or NEOJAC_BIN_DIR)
-and follows the releases from then on."""
+The release's one file, checked against its checksum, goes to ~/.local/bin/neojac (or
+NEOJAC_BIN_DIR) and follows the releases from then on."""
 
 import from "vscode" { window, ProgressLocation, env as vsenv, Uri }
 import from "crypto" { createHash }
